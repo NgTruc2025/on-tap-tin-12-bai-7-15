@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ôn tập Tin 12 Bài 7–15</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef6f6;
+        --surface: #ffffff;
+        --surface-2: #e3f0ef;
+        --ink: #14312f;
+        --ink-soft: #47635f;
+        --line: #c9dedb;
+        --teal: #0f766e;
+        --teal-dark: #0b5a54;
+        --teal-soft: #d7efec;
+        --sky: #0369a1;
+        --sky-soft: #e0f2fe;
+        --amber-ink: #92400e;
+        --amber-soft: #fef3c7;
+        --ok: #15803d;
+        --ok-soft: #dcfce7;
+        --bad: #b91c1c;
+        --bad-soft: #fee2e2;
+        --code-bg: #e8f3f1;
+        --shadow: 0 2px 10px rgba(15, 80, 74, 0.08);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1b1a;
+          --surface: #132726;
+          --surface-2: #1a3331;
+          --ink: #e4f2ef;
+          --ink-soft: #a7c4bf;
+          --line: #2b4a47;
+          --teal: #2dd4bf;
+          --teal-dark: #5eead4;
+          --teal-soft: #134e4a;
+          --sky: #38bdf8;
+          --sky-soft: #0c2f42;
+          --amber-ink: #fcd34d;
+          --amber-soft: #3a2c07;
+          --ok: #4ade80;
+          --ok-soft: #14532d;
+          --bad: #f87171;
+          --bad-soft: #4c1119;
+          --code-bg: #0e2a28;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; }
+      button, [role="button"], select, summary { min-height: 2.75rem; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 48px; }
+      .view { display: none; }
+      .view.active { display: block; }
+      h1 { font-size: 1.55rem; line-height: 1.25; margin: 6px 0 8px; font-weight: 800; }
+      h2 { font-size: 1.2rem; margin: 0 0 10px; font-weight: 700; }
+      h3 { font-size: 1.02rem; margin: 0 0 6px; font-weight: 700; }
+      p { margin: 0 0 10px; }
+      .soft { color: var(--ink-soft); }
+      .small { font-size: 0.88rem; }
+      code.tk, .mono {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.92em;
+      }
+      code.tk {
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      /* ---------- buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1.5px solid var(--teal); background: var(--teal); color: #fff;
+        border-radius: 12px; padding: 10px 16px; font-weight: 600; text-decoration: none;
+        min-height: 48px; transition: background 0.15s ease, transform 0.05s ease;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #06231f; } }
+      .btn:active { transform: scale(0.98); }
+      .btn.ghost { background: var(--surface); color: var(--teal-dark); }
+      .btn.plain { background: transparent; border-color: var(--line); color: var(--ink); }
+      .btn.small-btn { min-height: 44px; padding: 8px 12px; font-size: 0.92rem; border-radius: 10px; }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn.danger { border-color: var(--bad); background: var(--surface); color: var(--bad); }
+      .btn.danger.armed { background: var(--bad); color: #fff; }
+      /* ---------- home ---------- */
+      .intro-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+      .overall { margin-top: 12px; }
+      .bar { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+      .bar > i { display: block; height: 100%; background: var(--teal); border-radius: 99px; transition: width 0.3s ease; }
+      .route { display: grid; gap: 10px; margin: 14px 0 18px; }
+      @media (min-width: 620px) { .route { grid-template-columns: 1fr 1fr; } }
+      .route-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;
+      }
+      .route-item p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+      .badge {
+        display: inline-flex; align-items: center; justify-content: center; flex: none;
+        font-weight: 700; font-size: 0.8rem; border-radius: 8px; padding: 3px 9px; min-height: 28px;
+      }
+      .badge.nb { background: var(--sky-soft); color: var(--sky); }
+      .badge.th { background: var(--teal-soft); color: var(--teal-dark); }
+      .badge.vd { background: var(--amber-soft); color: var(--amber-ink); }
+      .badge.tf { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .lesson-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .lesson-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+      .lesson-num {
+        flex: none; width: 46px; height: 46px; border-radius: 12px;
+        background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1.05rem;
+      }
+      @media (prefers-color-scheme: dark) { .lesson-num { color: #06231f; } }
+      .lesson-head h3 { margin: 2px 0 2px; font-size: 1.05rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .chip {
+        font-size: 0.8rem; font-weight: 600; border: 1px solid var(--line); border-radius: 99px;
+        padding: 4px 10px; color: var(--ink-soft); background: var(--surface);
+      }
+      .chip.done { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+      .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      @media (min-width: 620px) { .mode-grid { grid-template-columns: repeat(3, 1fr); } }
+      .mode-grid .btn { width: 100%; }
+      .home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+      /* ---------- study material ---------- */
+      .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+      .topbar .spacer { flex: 1; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .know-row { display: flex; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); }
+      .know-row:first-of-type { border-top: none; padding-top: 2px; }
+      .know-row p { margin: 0; }
+      table.ref { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+      table.ref th, table.ref td { text-align: left; padding: 8px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+      table.ref tr:first-child th, table.ref tr:first-child td { border-top: none; }
+      table.ref td:first-child { width: 42%; }
+      .steps { margin: 0; padding-left: 20px; }
+      .steps li { margin-bottom: 8px; }
+      .check-list { list-style: none; margin: 0; padding: 0; }
+      .check-list li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+      .check-list li:first-child { border-top: none; }
+      .check-box {
+        flex: none; width: 20px; height: 20px; margin-top: 3px; border: 2px solid var(--teal);
+        border-radius: 6px; background: var(--surface);
+      }
+      .answer-box {
+        background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 10px;
+      }
+      /* ---------- quiz ---------- */
+      .quiz-head {
+        position: sticky; top: 0; z-index: 5; background: var(--bg);
+        padding: 10px 0 10px; margin-bottom: 6px;
+      }
+      .quiz-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+      .qcard {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 16px; box-shadow: var(--shadow);
+      }
+      .stem { font-size: 1.02rem; line-height: 1.7; margin-bottom: 16px; overflow-wrap: anywhere; }
+      .opt {
+        display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 13px 14px; margin-bottom: 10px; min-height: 52px; color: var(--ink);
+        line-height: 1.55; overflow-wrap: anywhere;
+      }
+      .opt .letter {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line);
+        display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem;
+        background: var(--surface-2);
+      }
+      .opt.picked { border-color: var(--teal); }
+      .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+      .opt.correct .letter { border-color: var(--ok); background: var(--ok); color: #fff; }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+      .opt.wrong .letter { border-color: var(--bad); background: var(--bad); color: #fff; }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .feedback { border-radius: 12px; padding: 13px 14px; margin-top: 6px; display: none; }
+      .feedback.show { display: block; }
+      .feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+      .feedback.bad { background: var(--bad-soft); border: 1px solid var(--bad); }
+      .feedback p { margin: 4px 0 0; }
+      .tf-item { border-top: 1px dashed var(--line); padding: 14px 0 6px; }
+      .tf-item:first-of-type { border-top: none; }
+      .tf-text { line-height: 1.65; margin-bottom: 10px; overflow-wrap: anywhere; }
+      .tf-btns { display: flex; gap: 8px; }
+      .tf-btn {
+        flex: 1; min-height: 48px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface); font-weight: 700; color: var(--ink); font-size: 1rem;
+      }
+      .tf-btn.sel { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); }
+      .tf-btn.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+      .tf-btn.miss { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+      .tf-btn:disabled { cursor: default; }
+      .tf-expl { display: none; margin-top: 10px; font-size: 0.94rem; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+      .tf-expl.show { display: block; }
+      .quiz-nav { display: flex; gap: 10px; margin-top: 16px; }
+      .quiz-nav .btn { flex: 1; }
+      .dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+      .dot {
+        width: 40px; height: 40px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface); font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); padding: 0;
+      }
+      .dot.cur { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+      .dot.ok { border-color: var(--ok); color: var(--ok); }
+      .dot.bad { border-color: var(--bad); color: var(--bad); }
+      /* ---------- results ---------- */
+      .score-big { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
+      .lvl-row { display: grid; grid-template-columns: 118px 1fr 64px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line); }
+      .lvl-row:first-of-type { border-top: none; }
+      .wrong-item { border-top: 1px dashed var(--line); padding: 10px 0; }
+      .wrong-item:first-of-type { border-top: none; }
+      /* ---------- challenges ---------- */
+      .lvl-block { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; background: var(--surface); }
+      .lvl-block p { margin: 4px 0 0; }
+      .rubric { margin: 0; padding-left: 20px; }
+      .rubric li { margin-bottom: 7px; }
+      /* ---------- modal ---------- */
+      .modal-back {
+        position: fixed; inset: 0; background: rgba(8, 30, 28, 0.55); z-index: 40;
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .modal-back.open { display: flex; }
+      .modal-sheet {
+        background: var(--bg); width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto;
+        border-radius: 18px 18px 0 0; padding: 18px 14px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 700px) { .modal-back { align-items: center; } .modal-sheet { border-radius: 18px; } }
+      .sr-note { font-size: 0.85rem; color: var(--ink-soft); }
+      .hidden { display: none !important; }
+      /* ---------- send result ---------- */
+      .field { margin-bottom: 12px; }
+      .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+      .field input {
+        width: 100%; padding: 12px 14px; min-height: 48px; font: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+      }
+      .field input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+      @media (min-width: 620px) { .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
+      .send-status { margin: 10px 0 0; font-size: 0.92rem; min-height: 1.4em; }
+      .send-status.err { color: var(--bad); font-weight: 600; }
+      .send-status.ok { color: var(--ok); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- ================= HOME ================= -->
+      <section id="view-home" class="view active">
+        <div class="intro-card">
+          <h1>Ôn tập Tin học 12 — Bài 7 đến Bài 15</h1>
+          <p>Đề cương ôn tập HTML và CSS theo ba tầng: <strong>Nền tảng</strong> (Nhận biết), <strong>Vững vàng</strong> (Thông hiểu) và <strong>Nâng cao</strong> (Vận dụng), kèm phần Đúng/Sai. Mỗi bài có tài liệu ôn nhanh, ví dụ mẫu có lời giải và gợi ý bậc thang — làm câu nào hệ thống chấm và giải thích ngay câu đó.</p>
+          <div class="overall">
+            <p class="small soft" id="overall-text">Tiến độ của em trên máy này</p>
+            <div class="bar" role="img" aria-label="Thanh tiến độ tổng"><i id="overall-bar" style="width:0%"></i></div>
+          </div>
+        </div>
+
+        <h2>Lộ trình ôn theo tầng</h2>
+        <div class="route">
+          <div class="route-item"><span class="badge nb">Nền tảng</span><div><h3>Nhận biết — Câu 1–8</h3><p>Nhớ thẻ, thuộc tính, cú pháp và chức năng cơ bản. Tầng bắt buộc với mọi bạn: làm chắc phần này trước.</p></div></div>
+          <div class="route-item"><span class="badge th">Vững vàng</span><div><h3>Thông hiểu — Câu 9–15</h3><p>Đọc đoạn mã, dự đoán kết quả hiển thị, phân biệt các khái niệm dễ nhầm.</p></div></div>
+          <div class="route-item"><span class="badge vd">Nâng cao</span><div><h3>Vận dụng — Câu 16–20</h3><p>Sửa mã và phối hợp nhiều yêu cầu cùng lúc — phần phân hóa dành cho bạn khá, giỏi.</p></div></div>
+          <div class="route-item"><span class="badge tf">Đúng / Sai</span><div><h3>4 câu, mỗi câu 4 ý a–d</h3><p>Ý a ở mức Nhận biết, ý b–c Thông hiểu, ý d Vận dụng. Chấm từng ý kèm giải thích.</p></div></div>
+        </div>
+
+        <h2>Chọn bài để ôn</h2>
+        <div id="lesson-list"></div>
+
+        <div class="card">
+          <h2>Thử thách mở — thực hành theo cụm bài</h2>
+          <p>Ba nhiệm vụ thực hành cho các cụm Bài 7–9, Bài 10–12 và Bài 13–15, mỗi nhiệm vụ có ba mức Cơ bản / Khá / Giỏi và tiêu chí đánh giá rõ ràng. Mức Giỏi yêu cầu em kiểm chứng và sửa mã do AI đề xuất trước khi dùng.</p>
+          <button class="btn" id="btn-challenges">Xem 3 thử thách mở</button>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn danger" id="btn-clear">Xóa tiến độ đã lưu</button>
+        </div>
+        <p class="sr-note">Tiến độ và điểm tốt nhất chỉ lưu trên trình duyệt của máy em đang dùng và không cần đăng nhập. Kết quả chỉ được gửi cho giáo viên khi em bấm nút “Gửi kết quả” ở màn hình kết quả cuối mỗi lượt ôn.</p>
+      </section>
+
+      <!-- ================= LESSON / STUDY ================= -->
+      <section id="view-lesson" class="view">
+        <div class="topbar">
+          <button class="btn ghost small-btn" id="lesson-back">← Trang chủ</button>
+          <span class="spacer"></span>
+          <span class="badge tf" id="lesson-tag"></span>
+        </div>
+        <h1 id="lesson-title"></h1>
+        <div id="lesson-body"></div>
+        <div class="card">
+          <h2>Bắt đầu luyện tập bài này</h2>
+          <div class="mode-grid" id="lesson-modes"></div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-head">
+          <div class="quiz-meta">
+            <button class="btn plain small-btn" id="quiz-exit">← Thoát</button>
+            <span class="badge tf" id="quiz-lesson"></span>
+            <span class="badge" id="quiz-mode"></span>
+            <span class="spacer" style="flex:1"></span>
+            <button class="btn ghost small-btn" id="quiz-docs">Tài liệu ôn tập</button>
+          </div>
+          <div class="quiz-meta" style="margin-bottom:6px">
+            <strong id="quiz-count"></strong>
+            <span class="soft small" id="quiz-answered"></span>
+          </div>
+          <div class="bar"><i id="quiz-bar" style="width:0%"></i></div>
+        </div>
+        <div class="qcard" id="quiz-card"></div>
+        <div class="dots" id="quiz-dots"></div>
+        <div class="quiz-nav">
+          <button class="btn ghost" id="btn-prev">← Câu trước</button>
+          <button class="btn" id="btn-next">Câu tiếp →</button>
+        </div>
+        <p class="sr-note" id="quiz-finish-note" style="margin-top:12px"></p>
+        <button class="btn hidden" id="btn-finish" style="width:100%">Xem kết quả lượt này</button>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section id="view-result" class="view">
+        <div class="topbar">
+          <button class="btn ghost small-btn" id="result-back">← Trang chủ</button>
+        </div>
+        <div id="result-body"></div>
+      </section>
+
+      <!-- ================= CHALLENGES ================= -->
+      <section id="view-challenges" class="view">
+        <div class="topbar">
+          <button class="btn ghost small-btn" id="ch-back">← Trang chủ</button>
+        </div>
+        <h1>Thử thách mở</h1>
+        <p class="soft">Làm trên máy tính bằng tệp HTML/CSS thật, theo đúng mức em chọn. Nộp bài cho giáo viên theo hướng dẫn trên lớp.</p>
+        <div id="challenge-list"></div>
+      </section>
+    </main>
+
+    <!-- Study material modal (used during quiz) -->
+    <div class="modal-back" id="modal-back">
+      <div class="modal-sheet">
+        <div class="topbar">
+          <h2 id="modal-title" style="margin:0"></h2>
+          <span class="spacer"></span>
+          <button class="btn ghost small-btn" id="modal-close">Đóng ✕</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      const DATA = {"lessons": [{"number": 7, "title": "HTML và cấu trúc trang web", "knowledge": {"NB": "Nhận biết vai trò của HTML, cấu trúc tài liệu, thẻ, phần tử, mã kí tự và chú thích.", "TH": "Đọc quan hệ cha con trong cây HTML; phân biệt title với h1; giải thích việc lưu tệp, tải lại trang và xem ngoại tuyến.", "VD": "Sửa lồng thẻ đồng thời bổ sung nội dung đúng vị trí; điều chỉnh tên trang, hoàn thiện cấu trúc và kiểm chứng bản sửa."}, "example": {"question": "Cho mã: <html><head><title>Ôn tập<\/title><\/head><body><h1>Bài 7<\/h1><\/body><\/html>. Tên hiển thị trên thẻ của trình duyệt và tiêu đề lớn trong trang lần lượt là gì?", "answer": "Tên trên thẻ trình duyệt là “Ôn tập”; tiêu đề lớn trong trang là “Bài 7”.", "explanation": "title nằm trong head, đặt tên trang trên thẻ trình duyệt; h1 nằm trong body, là tiêu đề hiển thị trong vùng nội dung. Hai phần tử này không thay thế cho nhau."}, "quick_ref": [{"item": "<!DOCTYPE html>", "meaning": "Khai báo loại tài liệu HTML, đặt trước phần tử html."}, {"item": "<html>…<\/html>", "meaning": "Phần tử gốc, chứa toàn bộ tài liệu HTML."}, {"item": "<head>…<\/head>", "meaning": "Chứa thông tin về trang như title, meta; không phải nội dung chính hiển thị."}, {"item": "<title>…<\/title>", "meaning": "Tên trang hiển thị trên thẻ của trình duyệt."}, {"item": "<body>…<\/body>", "meaning": "Chứa nội dung chính hiển thị trong vùng trang."}, {"item": "<meta charset=\"UTF-8\">", "meaning": "Khai báo bộ mã kí tự UTF-8 cho tài liệu."}, {"item": "<!-- … -->", "meaning": "Chú thích trong mã nguồn, không hiển thị như nội dung trang."}, {"item": "<br>, <hr>", "meaning": "Phần tử rỗng, không có thẻ kết thúc và không chứa nội dung."}], "hint": "Bước 1: Xác định vị trí của từng phần tử trong cây HTML (ai chứa ai, ai cùng cấp với ai). Bước 2: Kiểm tra từng yêu cầu của đề theo thứ tự: đúng phần tử, đúng vị trí, lồng thẻ đúng. Bước 3: Loại phương án vi phạm bất kì yêu cầu nào, kể cả khi phần còn lại đúng.", "mcq": [{"level": "NB", "stem": "Khi xây dựng trang giới thiệu lớp, HTML đảm nhận vai trò cơ bản nào?", "options": ["Thiết lập màu sắc và kiểu chữ bằng các quy tắc trình bày.", "Xử lí tương tác khi người dùng nháy nút trên trang web.", "Lưu thông tin đăng kí vào cơ sở dữ liệu trên máy chủ.", "Đánh dấu cấu trúc và nội dung của tài liệu trang web."], "answer_index": 3, "explanation": "HTML là ngôn ngữ đánh dấu cấu trúc và nội dung; trình bày thuộc về CSS, tương tác và lưu dữ liệu cần công nghệ khác."}, {"level": "NB", "stem": "Trong cấu trúc tài liệu HTML thông thường, phần tử nào là phần tử gốc?", "options": ["<title>", "<html>", "<head>", "<body>"], "answer_index": 1, "explanation": "html là phần tử gốc chứa head và body."}, {"level": "NB", "stem": "Khi muốn khai báo tên trang xuất hiện trên thẻ của trình duyệt, em dùng phần tử nào?", "options": ["<title>", "<html>", "<body>", "<meta>"], "answer_index": 0, "explanation": "title đặt tên trang trên thẻ trình duyệt; h1 mới là tiêu đề hiển thị trong trang."}, {"level": "NB", "stem": "Trong tài liệu HTML cơ bản, phần tử nào chứa nội dung chính hiển thị trong vùng trang?", "options": ["<meta>", "<head>", "<body>", "<title>"], "answer_index": 2, "explanation": "body chứa nội dung chính hiển thị; head chứa thông tin về trang."}, {"level": "NB", "stem": "Khi viết cấu trúc chuẩn của trang HTML, em thường đặt title và meta trong phần tử nào?", "options": ["<head>", "<body>", "<div>", "<p>"], "answer_index": 0, "explanation": "title và meta thuộc phần head của tài liệu."}, {"level": "NB", "stem": "Trước phần tử html, dòng <!DOCTYPE html> có chức năng nào?", "options": ["Tạo tiêu đề lớn nhất hiển thị trên trang web hiện tại.", "Thiết lập màu nền mặc định cho toàn bộ trang web.", "Khai báo loại tài liệu HTML cho trình duyệt biết.", "Chèn chú thích hiển thị trong vùng nội dung trang."], "answer_index": 2, "explanation": "<!DOCTYPE html> khai báo loại tài liệu, không phải một phần tử hiển thị."}, {"level": "NB", "stem": "Trong đoạn <p>Xin chào<\/p>, thành phần nào là thẻ kết thúc?", "options": ["<p/>", "<p>", "Xin chào", "<\/p>"], "answer_index": 3, "explanation": "Thẻ kết thúc có dấu gạch chéo sau dấu <: <\/p>."}, {"level": "NB", "stem": "Một bạn muốn ghi chú trong mã nhưng không hiển thị chú thích như nội dung trang. Cú pháp nào phù hợp?", "options": ["<title>Ghi chú<\/title>", "<body>Ghi chú<\/body>", "<!-- Ghi chú -->", "<p>Ghi chú<\/p>"], "answer_index": 2, "explanation": "Chú thích HTML viết theo dạng <!-- … --> và không hiển thị trên trang."}, {"level": "TH", "stem": "Khi phân biệt thẻ và phần tử, cách mô tả nào đúng với <p>Ôn tập<\/p>?", "options": ["Toàn bộ đoạn mã là một phần tử p hoàn chỉnh.", "Thẻ <p> là nội dung văn bản của phần tử p.", "Chỉ riêng chữ Ôn tập là một thẻ p hoàn chỉnh.", "Thẻ <\/p> là thuộc tính của phần tử p đã cho."], "answer_index": 0, "explanation": "Phần tử gồm thẻ mở, nội dung và thẻ kết thúc; thẻ chỉ là dấu đánh dấu bắt đầu/kết thúc."}, {"level": "TH", "stem": "Đoạn mã <body><p>Chào lớp<\/p><\/body> thể hiện quan hệ nào?", "options": ["body là phần tử con trực tiếp của phần tử p.", "p và body là hai phần tử hoàn toàn độc lập.", "p và body là hai phần tử cùng cấp với nhau.", "p là phần tử con trực tiếp của phần tử body."], "answer_index": 3, "explanation": "p nằm ngay trong body nên là con trực tiếp của body theo quan hệ cha con."}, {"level": "TH", "stem": "Xét tài liệu lưu UTF-8 có <meta charset=\"UTF-8\">. Khai báo này cung cấp thông tin nào?", "options": ["Tên phần mềm được dùng để mở tài liệu hiện tại.", "Bộ mã kí tự được dùng cho tài liệu hiện tại.", "Kích thước vùng hiển thị của tài liệu hiện tại.", "Địa chỉ máy chủ đang chứa tài liệu hiện tại."], "answer_index": 1, "explanation": "charset khai báo bộ mã kí tự, giúp trình duyệt hiển thị đúng tiếng Việt."}, {"level": "TH", "stem": "Khi đọc mã HTML, em nhận thấy thẻ br không có thẻ kết thúc. Nhận xét nào phù hợp?", "options": ["Mỗi thẻ HTML đều phải có ít nhất một thuộc tính.", "Mọi phần tử HTML đều có đủ hai thẻ đóng mở.", "Một số phần tử HTML là phần tử rỗng tự đóng.", "Mỗi thẻ HTML đều phải chứa một đoạn văn bản."], "answer_index": 2, "explanation": "br, hr, meta là phần tử rỗng: không chứa nội dung nên không có thẻ kết thúc."}, {"level": "TH", "stem": "Một bạn lưu tệp index.html rồi nháy mở bằng trình duyệt. Công việc chính của trình duyệt là gì?", "options": ["Tự xuất bản tệp lên một máy chủ trên Internet.", "Tự tạo cơ sở dữ liệu cho toàn bộ trang web đó.", "Chuyển tệp HTML thành ảnh để thay mã gốc đó.", "Phân tích HTML và hiển thị trang tương ứng đó."], "answer_index": 3, "explanation": "Trình duyệt đọc, phân tích mã HTML rồi hiển thị trang; mở tệp cục bộ không tự xuất bản lên mạng."}, {"level": "TH", "stem": "Em sửa đúng tệp index.html trong trình soạn thảo, nhưng trình duyệt vẫn hiển thị nội dung cũ. Cặp thao tác nào cần thực hiện trước tiên?", "options": ["Tải lại trang trước, sau đó sửa mà chưa lưu tệp.", "Lưu tệp đã sửa, sau đó tải lại đúng trang đang mở.", "Đổi tên tệp đã sửa, sau đó tải lại địa chỉ tệp cũ.", "Mở lại bản chưa sửa, sau đó lưu đè lên bản sửa."], "answer_index": 1, "explanation": "Trình duyệt hiển thị bản đã lưu trên đĩa; phải lưu tệp rồi mới tải lại trang."}, {"level": "TH", "stem": "Cho <html><head><title>Lớp 12<\/title><\/head><body><p>Chào<\/p><\/body><\/html>. Phần tử nào cùng cấp với head?", "options": ["title", "body", "html", "p"], "answer_index": 1, "explanation": "head và body đều là con trực tiếp của html nên cùng cấp; title là con của head, p là con của body."}, {"level": "VD", "stem": "Một thư mục chứa index.html và toàn bộ ảnh dùng trong trang. Khi máy mất Internet, nhận định nào đúng về việc sửa và xem trang này?", "options": ["Vẫn sửa được tệp và xem được tài nguyên cục bộ bằng trình duyệt.", "Vẫn sửa được tệp nhưng bắt buộc có Internet để xem văn bản HTML.", "Chỉ xem được trang cũ, không thể xem lại nội dung vừa sửa và lưu.", "Chỉ xem được ảnh cục bộ khi thư mục đã được đăng kí tên miền riêng."], "answer_index": 0, "explanation": "Tệp HTML và ảnh cục bộ được soạn, lưu và hiển thị ngoại tuyến; Internet chỉ cần cho tài nguyên trên mạng."}, {"level": "VD", "stem": "Nhóm cần trang có tên thẻ trình duyệt là Ôn tập, tiêu đề lớn trong trang là Bài 7 và một đoạn văn Chào lớp. Mã nào đáp ứng đủ ba yêu cầu?", "options": ["<!DOCTYPE html><html><head><title>Bài 7<\/title><\/head><body><h1>Ôn tập<\/h1><p>Chào lớp<\/p><\/body><\/html>", "<!DOCTYPE html><html><head><title>Ôn tập<\/title><\/head><body><h1>Bài 7<\/h1><p>Chào lớp<\/p><\/body><\/html>", "<!DOCTYPE html><html><body><title>Ôn tập<\/title><h1>Bài 7<\/h1><p>Chào lớp<\/p><\/body><\/html>", "<!DOCTYPE html><html><head><h1>Ôn tập<\/h1><\/head><body><title>Bài 7<\/title><p>Chào lớp<\/p><\/body><\/html>"], "answer_index": 1, "explanation": "title trong head là Ôn tập, h1 trong body là Bài 7, kèm đoạn p; các phương án khác đổi chỗ title/h1 hoặc đặt sai vị trí."}, {"level": "VD", "stem": "AI tạo đoạn <div><p><em>Ôn tập<\/p><\/em><\/div>. Nhóm cần thêm một đoạn Luyện tập cùng cấp với p hiện có trong div và sửa lồng thẻ. Phương án nào đáp ứng cả hai yêu cầu?", "options": ["<div><p><em>Ôn tập<\/p><\/em><p>Luyện tập<\/p><\/div>", "<div><p><em>Ôn tập<\/em><\/p><\/div><p>Luyện tập<\/p>", "<div><p><em>Ôn tập<\/em><\/p><p>Luyện tập<\/p><\/div>", "<div><p><em>Ôn tập<p>Luyện tập<\/p><\/em><\/p><\/div>"], "answer_index": 2, "explanation": "em phải đóng trước p; đoạn Luyện tập nằm trong div và cùng cấp với p đầu tiên."}, {"level": "VD", "stem": "Mã AI tạo có title là Trang lớp, h1 là Thông báo và một đoạn p đóng thẻ sai. Nhóm muốn tên thẻ trình duyệt là Ôn tập, giữ nguyên h1 và kiểm chứng bản sửa. Cách nào đầy đủ?", "options": ["Đổi h1 thành Ôn tập; sửa lồng thẻ; lưu rồi tải lại trang.", "Đổi title thành Ôn tập; giữ đoạn sai; lưu rồi tải lại trang.", "Đổi title thành Ôn tập; sửa lồng thẻ; chỉ tải lại bản chưa lưu.", "Đổi title thành Ôn tập; sửa lồng thẻ; lưu rồi tải lại trang."], "answer_index": 3, "explanation": "Tên thẻ trình duyệt do title quyết định; đồng thời phải sửa lồng thẻ, lưu tệp rồi tải lại để kiểm chứng."}, {"level": "VD", "stem": "Trang hiện có <body><h1>Thông báo<\/h1><p><strong>Chào lớp<\/p><\/strong><\/body>. Cần sửa lồng thẻ và thêm đoạn Hẹn gặp lại cùng cấp với p trong body, giữ nguyên h1. Mã nào đúng?", "options": ["<body><h1>Thông báo<\/h1><p><strong>Chào lớp<\/strong><\/p><p>Hẹn gặp lại<\/p><\/body>", "<body><h1>Thông báo<\/h1><p><strong>Chào lớp<\/p><\/strong><p>Hẹn gặp lại<\/p><\/body>", "<body><h1>Thông báo<\/h1><p><strong>Chào lớp<\/strong><p>Hẹn gặp lại<\/p><\/p><\/body>", "<body><h1>Hẹn gặp lại<\/h1><p><strong>Chào lớp<\/strong><\/p><p>Thông báo<\/p><\/body>"], "answer_index": 0, "explanation": "strong đóng trước p, đoạn mới là p cùng cấp trong body và h1 giữ nguyên Thông báo."}], "tf": [{"stem": "Một nhóm viết trang giới thiệu lớp với cấu trúc sau: <!DOCTYPE html> <html><head><meta charset=\"UTF-8\"><title>Lớp 12<\/title><\/head> <body><h1>Chào mừng<\/h1><p>Học tốt<\/p><\/body><\/html>", "items": [{"level": "NB", "text": "title là phần tử chứa tiêu đề lớn hiển thị trong vùng nội dung body.", "answer": false, "explanation": "title đặt tên trên thẻ trình duyệt; tiêu đề lớn trong trang là h1."}, {"level": "TH", "text": "Dòng <!DOCTYPE html> là một phần tử con của head.", "answer": false, "explanation": "<!DOCTYPE html> là khai báo loại tài liệu đặt trước html, không phải phần tử con của head."}, {"level": "TH", "text": "head và body là hai phần tử con cùng cấp của html.", "answer": true, "explanation": "Cả hai đều là con trực tiếp của phần tử gốc html."}, {"level": "VD", "text": "Đổi nội dung title thành Ôn tập và giữ nguyên h1 sẽ đổi tên thẻ trình duyệt mà vẫn giữ tiêu đề Chào mừng trong trang.", "answer": true, "explanation": "title và h1 độc lập: sửa title không làm mất tiêu đề h1 trong body."}]}, {"stem": "Một bạn chuẩn bị tệp HTML ngoại tuyến bằng trình soạn thảo văn bản. Tệp gồm head chứa title và body chứa p; toàn bộ văn bản được lưu bằng UTF-8.", "items": [{"level": "NB", "text": "Tệp nguồn HTML thông thường có thể được lưu với phần mở rộng .html.", "answer": true, "explanation": "Trang HTML lưu thành tệp .html (hoặc .htm) và mở bằng trình duyệt."}, {"level": "TH", "text": "Trình duyệt phân tích mã HTML để hiển thị trang tương ứng.", "answer": true, "explanation": "Đó là công việc chính của trình duyệt khi mở tệp HTML."}, {"level": "TH", "text": "Dòng ghi chú <!-- Kiểm tra --> trở thành một đoạn văn hiển thị trong body.", "answer": false, "explanation": "Chú thích chỉ nằm trong mã nguồn, không hiển thị trên trang."}, {"level": "VD", "text": "Sau khi sửa mã, chỉ tải lại trang mà không lưu tệp luôn bảo đảm thấy bản sửa.", "answer": false, "explanation": "Phải lưu tệp trước rồi tải lại; chưa lưu thì trình duyệt vẫn đọc bản cũ trên đĩa."}]}, {"stem": "Cho cấu trúc <body><div><h1>Tin học<\/h1><p>Ôn tập<\/p><\/div><\/body>. Nhóm cần bổ sung nội dung bên trong cùng div và giữ cấu trúc lồng đúng.", "items": [{"level": "NB", "text": "body là phần tử dùng để chứa nội dung chính của trang.", "answer": true, "explanation": "Nội dung hiển thị chính nằm trong body."}, {"level": "TH", "text": "Trong đoạn mã, h1 và p đều là phần tử con trực tiếp của div.", "answer": true, "explanation": "Cả h1 và p nằm ngay trong div, cùng cấp với nhau."}, {"level": "TH", "text": "Để thêm tiêu đề phụ cùng cấp với h1 và p trong div, có thể chèn <h2>Luyện tập<\/h2> ngay trước <\/body>.", "answer": false, "explanation": "Chèn trước <\/body> đặt h2 ngoài div; muốn cùng cấp trong div phải chèn ngay trước <\/div>."}, {"level": "VD", "text": "Để bổ sung đoạn thứ hai trong div, có thể chèn <p>Nội dung <em>mới<\/p><\/em> ngay trước <\/div>.", "answer": false, "explanation": "Đoạn chèn lồng thẻ sai: em phải đóng trước p, tức <p>Nội dung <em>mới<\/em><\/p>."}]}, {"stem": "AI đề xuất mã <html><head><title>Trang lớp<\/title><\/head><body><p><em>Xin chào<\/p><\/em><\/body><\/html>. Nhóm cần kiểm tra mã trước khi dùng.", "items": [{"level": "NB", "text": "Thẻ <\/em> là thẻ kết thúc của phần tử em.", "answer": true, "explanation": "Thẻ kết thúc viết dạng <\/tên thẻ>."}, {"level": "TH", "text": "Trong đoạn mã, em là phần tử cha trực tiếp của p.", "answer": false, "explanation": "em nằm trong p nên p là phần tử cha của em; mã gốc còn đóng thẻ sai thứ tự."}, {"level": "TH", "text": "Thay đoạn sai bằng <p><em>Xin chào<\/em><\/p> giúp lồng thẻ đúng.", "answer": true, "explanation": "Phần tử mở sau phải đóng trước: em đóng trước p."}, {"level": "VD", "text": "Chỉ cần trang hiển thị có vẻ đúng là đủ kết luận mã ban đầu đã lồng thẻ đúng, không cần xem mã nguồn.", "answer": false, "explanation": "Trình duyệt tự sửa lỗi khi hiển thị; phải kiểm tra mã nguồn mới kết luận được lồng thẻ đúng hay sai."}]}], "self_check": ["Tầng nền tảng (Câu 1–8): tôi phân biệt được html, head, title, body và chú thích chưa?", "Tầng vững vàng (Câu 9–15): tôi đọc được quan hệ cha con, cùng cấp trong cây HTML chưa?", "Tầng nâng cao (Câu 16–20): tôi sửa được lồng thẻ và bổ sung nội dung đúng vị trí chưa?", "Lỗi tôi hay mắc: nhầm title với h1, đóng thẻ sai thứ tự, hay quên lưu tệp trước khi tải lại?"]}, {"number": 8, "title": "Định dạng văn bản", "knowledge": {"NB": "Nhận biết thẻ đoạn, tiêu đề, ngắt dòng, phân cách chủ đề, chỉ số, nhấn mạnh và thuộc tính định dạng trực tiếp.", "TH": "Giải thích tác dụng và phạm vi định dạng; đọc khoảng trắng, ngắt dòng và cấp đề mục trong đoạn mã.", "VD": "Phối hợp phạm vi màu, ngữ nghĩa và chỉ số; chọn mã có hệ thống đề mục và ngắt dòng phù hợp với yêu cầu."}, "example": {"question": "Đoạn mã <p>Hãy <span style=\"color:red\">kiểm tra<\/span> mã nguồn.<\/p> hiển thị thế nào, nếu không có CSS khác?", "answer": "Chỉ cụm “kiểm tra” có màu đỏ; các từ còn lại giữ màu mặc định.", "explanation": "Thuộc tính style đặt trên span nên chỉ áp dụng cho nội dung trong span. Muốn cả đoạn đỏ thì phải đặt style trên p."}, "quick_ref": [{"item": "<h1>…<h6>", "meaning": "Sáu cấp tiêu đề, h1 cao nhất, h6 thấp nhất."}, {"item": "<p>…<\/p>", "meaning": "Đánh dấu một đoạn văn bản."}, {"item": "<br>", "meaning": "Ngắt dòng trong cùng một đoạn."}, {"item": "<hr>", "meaning": "Đường phân cách chủ đề theo hiển thị mặc định."}, {"item": "<sub> / <sup>", "meaning": "Chỉ số dưới (H<sub>2<\/sub>O) và số mũ (x<sup>2<\/sup>)."}, {"item": "<strong> / <em>", "meaning": "Đánh dấu nội dung quan trọng và nhấn giọng một từ/cụm."}, {"item": "<span>…<\/span>", "meaning": "Nhóm một phần văn bản trong dòng để định dạng riêng."}, {"item": "style=\"color:red; font-size:18px\"", "meaning": "Định dạng trực tiếp: các khai báo cách nhau bằng dấu chấm phẩy."}], "hint": "Bước 1: Xác định phạm vi cần định dạng: cả đoạn, một cụm từ hay một kí tự. Bước 2: Chọn phần tử đúng ngữ nghĩa (strong, em, sub, sup) và đặt style đúng phần tử bao quanh phạm vi đó. Bước 3: Kiểm tra lồng thẻ và dấu chấm phẩy giữa các khai báo trong style.", "mcq": [{"level": "NB", "stem": "Khi cần tạo tiêu đề ở cấp cao nhất trong nội dung trang, em chọn phần tử nào?", "options": ["<p>Tiêu đề<\/p>", "<span>Tiêu đề<\/span>", "<h6>Tiêu đề<\/h6>", "<h1>Tiêu đề<\/h1>"], "answer_index": 3, "explanation": "h1 là tiêu đề cấp cao nhất trong sáu cấp h1 đến h6."}, {"level": "NB", "stem": "Trong bài viết trên web, cặp thẻ nào dùng để đánh dấu một đoạn văn bản?", "options": ["<head>Đoạn văn<\/head>", "<p>Đoạn văn<\/p>", "<h1>Đoạn văn<\/h1>", "<title>Đoạn văn<\/title>"], "answer_index": 1, "explanation": "p đánh dấu đoạn văn; h1 là tiêu đề, title là tên trang."}, {"level": "NB", "stem": "Khi cần ngắt dòng trong cùng một đoạn thơ, thẻ nào phù hợp?", "options": ["<title>", "<hr>", "<meta>", "<br>"], "answer_index": 3, "explanation": "br ngắt dòng trong cùng đoạn; hr tạo đường phân cách chủ đề."}, {"level": "NB", "stem": "Một bài viết cần đường phân cách chủ đề theo cách hiển thị mặc định. Phần tử nào phù hợp?", "options": ["<br>", "<hr>", "<em>", "<sub>"], "answer_index": 1, "explanation": "hr là đường phân cách chủ đề; br chỉ ngắt dòng."}, {"level": "NB", "stem": "Cần viết đồng thời công thức H₂O và biểu thức x². Mã nào đúng cho cả hai?", "options": ["H<sup>2<\/sup>O và x<sub>2<\/sub>", "H<sub>2<\/sub>O và x<sup>2<\/sup>", "H<strong>2<\/strong>O và x<em>2<\/em>", "H<em>2<\/em>O và x<small>2<\/small>"], "answer_index": 1, "explanation": "sub cho chỉ số dưới trong H₂O, sup cho số mũ trong x²."}, {"level": "NB", "stem": "Khi cần thể hiện nội dung có tầm quan trọng cao bằng ngữ nghĩa HTML, em chọn phần tử nào?", "options": ["<sub>Lưu ý<\/sub>", "<span>Lưu ý<\/span>", "<strong>Lưu ý<\/strong>", "<small>Lưu ý<\/small>"], "answer_index": 2, "explanation": "strong đánh dấu tầm quan trọng về ngữ nghĩa, mặc định hiển thị đậm."}, {"level": "NB", "stem": "Khi cần nhấn giọng một từ trong câu bằng ngữ nghĩa HTML, em dùng phần tử nào?", "options": ["<sup>cần<\/sup>", "<em>cần<\/em>", "<small>cần<\/small>", "<sub>cần<\/sub>"], "answer_index": 1, "explanation": "em nhấn giọng, mặc định hiển thị nghiêng."}, {"level": "NB", "stem": "Để thiết lập định dạng trực tiếp cho một phần tử HTML, thuộc tính nào được dùng?", "options": ["lang", "title", "style", "charset"], "answer_index": 2, "explanation": "Thuộc tính style chứa các khai báo định dạng trực tiếp cho phần tử."}, {"level": "TH", "stem": "Xét <p style=\"color:blue\">Tin học<\/p>, đoạn văn được thiết lập như thế nào?", "options": ["Chữ được in nghiêng trong đoạn văn.", "Nền đoạn văn có màu xanh dương.", "Chữ trong đoạn văn được căn giữa.", "Chữ trong đoạn văn màu xanh dương."], "answer_index": 3, "explanation": "color đặt màu chữ, không phải màu nền hay kiểu chữ."}, {"level": "TH", "stem": "Muốn chọn phông chữ Arial và cỡ chữ 20 pixel cho đoạn văn bằng style, khai báo nào đúng cả hai?", "options": ["style=\"font-family:Arial; font-size:20px\"", "style=\"font-style:Arial; font-weight:20px\"", "style=\"font-size:Arial; font-family:20px\"", "style=\"font-weight:Arial; font-style:20px\""], "answer_index": 0, "explanation": "font-family chọn phông, font-size đặt cỡ chữ; hai khai báo cách nhau bằng dấu chấm phẩy."}, {"level": "TH", "stem": "Một bạn cần chữ đỏ và cỡ 18px trên cùng phần tử. Cách viết nào đúng?", "options": ["style=\"red:color; 18px:font-size\"", "style=\"color:red font-size:18px\"", "style=\"color:red; font-size:18px\"", "style=\"color=red; font-size=18px\""], "answer_index": 2, "explanation": "Mỗi khai báo có dạng thuộc tính:giá trị, các khai báo cách nhau bằng dấu chấm phẩy."}, {"level": "TH", "stem": "Trong HTML chưa có CSS riêng, span thường được dùng trong tình huống nào?", "options": ["Tạo một đường phân cách giữa hai chủ đề khác nhau.", "Nhóm một phần văn bản ngay trong cùng một dòng.", "Khai báo bộ mã kí tự cho toàn bộ tài liệu HTML.", "Tạo một tiêu đề ở cấp cao nhất của trang web đó."], "answer_index": 1, "explanation": "span nhóm một phần văn bản trong dòng để định dạng riêng phần đó."}, {"level": "TH", "stem": "Đối với văn bản thông thường trong p với cách xử lí khoảng trắng mặc định, nhận xét nào đúng?", "options": ["Dấu cách nguồn luôn được giữ nguyên đúng số lượng.", "Mỗi lần xuống dòng nguồn luôn tạo một dòng mới.", "Nhiều dấu cách liên tiếp thường được gộp thành một.", "Mỗi dấu cách luôn tạo ra một dòng văn bản mới."], "answer_index": 2, "explanation": "Trình duyệt gộp khoảng trắng liên tiếp và xuống dòng nguồn thành một dấu cách khi hiển thị."}, {"level": "TH", "stem": "Một bài giới thiệu gồm tiêu đề chính và hai mục con cùng cấp. Cách đánh dấu nào phù hợp?", "options": ["Dùng h6 cho tiêu đề chính và h1 cho hai mục con.", "Dùng br cho tiêu đề chính và p cho hai mục con.", "Dùng p cho tiêu đề chính và h1 cho hai mục con.", "Dùng h1 cho tiêu đề chính và h2 cho hai mục con."], "answer_index": 3, "explanation": "Tiêu đề chính cấp cao nhất, hai mục con cùng cấp thấp hơn một bậc."}, {"level": "TH", "stem": "Trong thẻ mở <p style=\"color:red\">, thành phần color và red lần lượt là gì?", "options": ["Tên thuộc tính CSS và giá trị của thuộc tính đó.", "Giá trị của thuộc tính và tên thuộc tính CSS đó.", "Tên phần tử HTML và tên thuộc tính CSS của nó.", "Tên thuộc tính HTML và tên phần tử HTML của nó."], "answer_index": 0, "explanation": "Trong style, mỗi khai báo gồm tên thuộc tính CSS, dấu hai chấm và giá trị."}, {"level": "VD", "stem": "Muốn chỉ hai từ Cần nhớ trong đoạn văn có màu đỏ, mã nào phù hợp?", "options": ["<p><span style=\"color:red\">Cần nhớ<\/span> nội dung này.<\/p>", "<p><span>Cần nhớ<\/span> <span style=\"color:red\">nội dung<\/span> này.<\/p>", "<p style=\"color:red\"><span>Cần nhớ<\/span> nội dung này.<\/p>", "<p><span>Cần nhớ<\/span> <span style=\"color:red\">nội dung này.<\/span><\/p>"], "answer_index": 0, "explanation": "style phải đặt trên span bao đúng cụm Cần nhớ; đặt trên p sẽ tô đỏ cả đoạn."}, {"level": "VD", "stem": "Một bạn viết bài thơ hai dòng trong một đoạn p nhưng hai dòng bị gộp thành một khi hiển thị. Cách sửa nào giữ hai dòng trong cùng đoạn?", "options": ["Tách thành hai phần tử title cho hai dòng thơ đó.", "Chèn thẻ <br> giữa hai dòng thơ trong cùng đoạn p.", "Chèn thẻ <hr> giữa hai dòng thơ trong cùng đoạn p.", "Thêm nhiều dấu cách giữa hai dòng thơ trong đoạn p."], "answer_index": 1, "explanation": "Xuống dòng trong mã nguồn bị gộp; br mới ngắt dòng trong cùng đoạn, hr là phân cách chủ đề."}, {"level": "VD", "stem": "Nhóm cần đánh dấu quan trọng toàn bộ cụm Cần nhớ x², chỉ cho cụm này màu đỏ, phần văn bản sau giữ màu mặc định. Mã nào đúng, khi không có CSS khác?", "options": ["<p><strong style=\"color:red\">Cần nhớ x<sup>2<\/strong><\/sup> để ôn tập.<\/p>", "<p style=\"color:red\"><strong>Cần nhớ x<sup>2<\/sup><\/strong> để ôn tập.<\/p>", "<p><strong style=\"color:red\">Cần nhớ x<sup>2<\/sup><\/strong> để ôn tập.<\/p>", "<p><strong style=\"color:red\">Cần nhớ x<sub>2<\/sub><\/strong> để ôn tập.<\/p>"], "answer_index": 2, "explanation": "strong bao cả cụm và mang style màu đỏ, sup cho số mũ, lồng thẻ đúng thứ tự."}, {"level": "VD", "stem": "Trang cần tiêu đề chính Bài thơ, hai đề mục ngang cấp Phần một và Phần hai, mỗi đề mục có một đoạn thơ hai dòng. Mã nào đáp ứng đủ yêu cầu?", "options": ["<h1>Bài thơ<\/h1><h2>Phần một<\/h2><p>Dòng 1<br>Dòng 2<\/p><h2>Phần hai<\/h2><p>Dòng 3<br>Dòng 4<\/p>", "<h1>Bài thơ<\/h1><h2>Phần một<\/h2><p>Dòng 1 Dòng 2<\/p><h3>Phần hai<\/h3><p>Dòng 3 Dòng 4<\/p>", "<h2>Bài thơ<\/h2><h1>Phần một<\/h1><p>Dòng 1<br>Dòng 2<\/p><h1>Phần hai<\/h1><p>Dòng 3<br>Dòng 4<\/p>", "<h1>Bài thơ<\/h1><h2>Phần một<\/h2><p>Dòng 1<hr>Dòng 2<\/p><h2>Phần hai<\/h2><p>Dòng 3<hr>Dòng 4<\/p>"], "answer_index": 0, "explanation": "h1 cho tiêu đề chính, hai h2 ngang cấp, br ngắt dòng thơ trong cùng đoạn."}, {"level": "VD", "stem": "AI viết <p style=\"color:red\">Hãy <em>kiểm tra<\/em> công thức H<sub>2<\/sub>O.<\/p>. Yêu cầu: chỉ từ kiểm tra màu đỏ và vẫn nhấn giọng, phần còn lại màu mặc định. Mã sửa nào đúng?", "options": ["<p>Hãy <em style=\"color:red\">kiểm tra<\/em> công thức H<sub>2<\/sub>O.<\/p>", "<p style=\"color:red\">Hãy <em>kiểm tra<\/em> công thức H<sup>2<\/sup>O.<\/p>", "<p>Hãy <span style=\"color:red\">kiểm tra<\/span> công thức H<sub>2<\/sub>O.<\/p>", "<p>Hãy <em>kiểm tra<\/em> <span style=\"color:red\">công thức<\/span> H<sub>2<\/sub>O.<\/p>"], "answer_index": 0, "explanation": "Chuyển style từ p xuống em bao đúng từ kiểm tra, giữ nhấn giọng và chỉ số dưới."}], "tf": [{"stem": "Trang thông báo chứa <h1>Lịch học<\/h1><p>Thứ hai<br>Thứ ba<\/p>, không có CSS can thiệp cách hiển thị mặc định.", "items": [{"level": "NB", "text": "h1 là thẻ tiêu đề ở cấp cao nhất trong sáu cấp tiêu đề HTML.", "answer": true, "explanation": "Sáu cấp tiêu đề từ h1 cao nhất đến h6 thấp nhất."}, {"level": "TH", "text": "br ngắt dòng trong cùng đoạn p chứa Thứ hai và Thứ ba.", "answer": true, "explanation": "br tạo dòng mới nhưng vẫn thuộc cùng một đoạn p."}, {"level": "TH", "text": "Đoạn mã khai báo hai phần tử p riêng biệt cho hai ngày.", "answer": false, "explanation": "Chỉ có một phần tử p; br chỉ ngắt dòng bên trong nó."}, {"level": "VD", "text": "Đặt <br> ngay sau <\/p> là cách đánh dấu ngắt chủ đề tương đương với <hr>.", "answer": false, "explanation": "Phân cách chủ đề dùng hr; br chỉ ngắt dòng."}]}, {"stem": "Nhóm cần trình bày hai công thức H₂O và x² trong trang học tập, đồng thời đánh dấu quan trọng cụm Cần nhớ.", "items": [{"level": "NB", "text": "sub dùng để đánh dấu chỉ số dưới trong công thức.", "answer": true, "explanation": "H<sub>2<\/sub>O đặt số 2 ở vị trí chỉ số dưới."}, {"level": "TH", "text": "strong chỉ làm chữ đậm theo mặc định, hoàn toàn không biểu thị tầm quan trọng về ngữ nghĩa.", "answer": false, "explanation": "strong đánh dấu tầm quan trọng về ngữ nghĩa; đậm chỉ là hiển thị mặc định."}, {"level": "TH", "text": "Mã H<sub>2<\/sub>O và x<sup>2<\/sup> đáp ứng yêu cầu vị trí chữ số.", "answer": true, "explanation": "sub cho chỉ số dưới, sup cho số mũ."}, {"level": "VD", "text": "Mã <strong>Cần nhớ<\/strong> H<sub>2<\/sub>O và x<sup>2<\/sup> đánh dấu quan trọng cả cụm gồm cả hai công thức.", "answer": false, "explanation": "strong chỉ bao cụm Cần nhớ; hai công thức nằm ngoài strong."}]}, {"stem": "Cho <p>Hãy <span style=\"color:red\">kiểm tra<\/span> mã nguồn.<\/p>. Nhóm muốn đổi riêng cụm kiểm tra thành xanh dương và giữ các từ còn lại không có màu riêng.", "items": [{"level": "NB", "text": "style là một phần tử HTML bắt buộc phải có trong mọi thẻ mở.", "answer": false, "explanation": "style là thuộc tính định dạng trực tiếp, chỉ dùng khi cần."}, {"level": "TH", "text": "Thuộc tính style hiện tại áp dụng màu đỏ cho riêng cụm kiểm tra trong span.", "answer": true, "explanation": "style đặt trên span nên phạm vi chỉ gồm nội dung của span."}, {"level": "TH", "text": "Thay đoạn bằng <p style=\"color:blue\">Hãy <span>kiểm tra<\/span> mã nguồn.<\/p> chỉ đổi màu riêng cụm kiểm tra.", "answer": false, "explanation": "Đặt style trên p sẽ tô xanh dương toàn bộ đoạn."}, {"level": "VD", "text": "Thay red bằng blue trong span, đồng thời giữ style trên span thay vì chuyển sang p, đáp ứng yêu cầu chỉ đổi riêng cụm kiểm tra.", "answer": true, "explanation": "Giữ nguyên phạm vi span và chỉ đổi giá trị màu."}]}, {"stem": "Một bài viết cần tiêu đề chính, hai đề mục ngang cấp và một đoạn thơ có hai dòng. Nhóm dùng HTML và chưa thiết lập CSS riêng.", "items": [{"level": "NB", "text": "HTML có sáu cấp tiêu đề từ h1 đến h6.", "answer": true, "explanation": "h1 cao nhất, h6 thấp nhất."}, {"level": "TH", "text": "Trong p với cách hiển thị mặc định, mỗi lần xuống dòng mã nguồn luôn tạo một dòng mới trên trang.", "answer": false, "explanation": "Xuống dòng nguồn bị gộp như khoảng trắng; muốn ngắt dòng phải dùng br."}, {"level": "TH", "text": "Dùng h1 cho đề mục thứ nhất và h4 cho đề mục thứ hai đáp ứng yêu cầu hai đề mục cùng cấp.", "answer": false, "explanation": "Hai đề mục ngang cấp phải dùng cùng một cấp thẻ, chẳng hạn cùng h2."}, {"level": "VD", "text": "Mã <h1>Bài thơ<\/h1><h2>Phần một<\/h2><h2>Phần hai<\/h2><p>Dòng 1<br>Dòng 2<\/p> đáp ứng các yêu cầu về hệ thống đề mục và hai dòng thơ.", "answer": true, "explanation": "h1 tiêu đề chính, hai h2 ngang cấp, br ngắt hai dòng thơ trong cùng p."}]}], "self_check": ["Tầng nền tảng (Câu 1–8): tôi chọn đúng thẻ tiêu đề, đoạn, ngắt dòng, chỉ số và nhấn mạnh chưa?", "Tầng vững vàng (Câu 9–15): tôi đọc được phạm vi của style và cách xử lí khoảng trắng chưa?", "Tầng nâng cao (Câu 16–20): tôi phối hợp được màu, ngữ nghĩa và chỉ số trong cùng một đoạn mã chưa?", "Lỗi tôi hay mắc: đặt style sai phạm vi, nhầm br với hr, hay nhầm sub với sup?"]}, {"number": 9, "title": "Tạo danh sách, bảng", "knowledge": {"NB": "Nhận biết các thẻ danh sách, bảng, tên bảng và thuộc tính ghép ô.", "TH": "Đọc thứ tự mục, đếm ô hoặc mục trực tiếp, phân biệt loại danh sách và lưới bảng khi có ghép ô.", "VD": "Tổ chức danh sách lồng; hoàn thiện bảng có ghép ô mà giữ đúng lưới và vị trí dữ liệu."}, "example": {"question": "Cho <ol start=\"5\"><li>Chuẩn bị<\/li><li>Thực hiện<\/li><\/ol> và bảng có hàng <tr><th colspan=\"2\">Tổ hợp<\/th><\/tr>. Hai mục được đánh số thế nào và ô Tổ hợp chiếm mấy cột?", "answer": "Hai mục mang số 5 và 6; ô Tổ hợp chiếm hai cột.", "explanation": "start đặt số bắt đầu cho danh sách có thứ tự; colspan cho biết ô kéo dài qua bao nhiêu cột."}, "quick_ref": [{"item": "<ol> / <ul>", "meaning": "Danh sách có thứ tự và danh sách không thứ tự."}, {"item": "<li>…<\/li>", "meaning": "Một mục trong danh sách ol hoặc ul."}, {"item": "<dl><dt>…<\/dt><dd>…<\/dd><\/dl>", "meaning": "Danh sách mô tả: dt là thuật ngữ, dd là phần giải thích."}, {"item": "start / type của ol", "meaning": "Số bắt đầu và kiểu kí hiệu đánh số (1, A, a, I, i)."}, {"item": "<table>, <tr>", "meaning": "Bảng và một hàng trong bảng."}, {"item": "<th> / <td>", "meaning": "Ô tiêu đề và ô dữ liệu trong hàng."}, {"item": "<caption>…<\/caption>", "meaning": "Tên gọi hiển thị cho toàn bảng."}, {"item": "colspan / rowspan", "meaning": "Ô chiếm nhiều cột liên tiếp / kéo dài qua nhiều hàng liên tiếp."}], "hint": "Bước 1: Vẽ lưới bảng hoặc cây danh sách ra nháp, đánh dấu mục/ô trực tiếp. Bước 2: Với ghép ô, đếm số cột mỗi hàng còn thiếu sau khi trừ phần đã bị ô ghép chiếm. Bước 3: Kiểm tra danh sách con có nằm trong li của mục cha hay không.", "mcq": [{"level": "NB", "stem": "Một trang hướng dẫn cần danh sách các bước có thứ tự. Phần tử bao ngoài nào phù hợp?", "options": ["table", "dl", "ol", "ul"], "answer_index": 2, "explanation": "ol tạo danh sách có thứ tự cho các bước thực hiện."}, {"level": "NB", "stem": "Một trang cần liệt kê các sở thích không nhấn mạnh thứ tự. Phần tử bao ngoài nào phù hợp?", "options": ["ul", "ol", "tr", "dl"], "answer_index": 0, "explanation": "ul tạo danh sách không thứ tự."}, {"level": "NB", "stem": "Trong danh sách ol hoặc ul, mỗi mục thường được đánh dấu bằng phần tử nào?", "options": ["dd", "dt", "td", "li"], "answer_index": 3, "explanation": "Mỗi mục của ol/ul là một phần tử li."}, {"level": "NB", "stem": "Khi cần trình bày thuật ngữ và phần giải thích tương ứng, em chọn bộ phần tử nào?", "options": ["table, tr, td", "dl, dt, dd", "ol, li, br", "ul, li, hr"], "answer_index": 1, "explanation": "dl là danh sách mô tả, dt chứa thuật ngữ, dd chứa phần giải thích."}, {"level": "NB", "stem": "Khi tạo bảng dữ liệu bằng HTML, phần tử nào chứa toàn bộ cấu trúc bảng?", "options": ["<table> (bảng)", "<th> (ô tiêu đề)", "<td> (ô dữ liệu)", "<tr> (hàng bảng)"], "answer_index": 0, "explanation": "table bao toàn bộ bảng; tr là hàng, th/td là ô."}, {"level": "NB", "stem": "Trong bảng HTML, phần tử nào đánh dấu một hàng?", "options": ["li", "td", "tr", "th"], "answer_index": 2, "explanation": "tr (table row) đánh dấu một hàng của bảng."}, {"level": "NB", "stem": "Hàng đầu của bảng chứa tên các cột, các hàng sau chứa dữ liệu. Cặp phần tử nào phù hợp theo thứ tự đó?", "options": ["td cho hàng đầu, th cho hàng dữ liệu", "li cho hàng đầu, td cho hàng dữ liệu", "dt cho hàng đầu, dd cho hàng dữ liệu", "th cho hàng đầu, td cho hàng dữ liệu"], "answer_index": 3, "explanation": "th là ô tiêu đề, td là ô dữ liệu thông thường."}, {"level": "NB", "stem": "Cần thêm tên gọi hiển thị cho toàn bảng. Phần tử nào được thiết kế cho mục đích này?", "options": ["label (nhãn nhập)", "caption (tên bảng)", "title (tên trang)", "head (phần đầu)"], "answer_index": 1, "explanation": "caption là tên bảng; title là tên trang trên thẻ trình duyệt."}, {"level": "TH", "stem": "Đoạn <ol start=\"3\"><li>A<\/li><li>B<\/li><\/ol> mặc định đánh số hai mục như thế nào?", "options": ["3 và 3", "1 và 2", "3 và 4", "2 và 3"], "answer_index": 2, "explanation": "start=\"3\" đặt số bắt đầu là 3, mục tiếp theo tăng thêm một."}, {"level": "TH", "stem": "Với <ol type=\"A\"><li>Tin<\/li><li>Toán<\/li><\/ol>, kí hiệu hai mục lần lượt là gì?", "options": ["a và b", "I và II", "1 và 2", "A và B"], "answer_index": 3, "explanation": "type=\"A\" đánh số bằng chữ cái in hoa."}, {"level": "TH", "stem": "Một ô cần chiếm hai cột liên tiếp trong bảng. Thuộc tính nào đáp ứng?", "options": ["type=\"2\"", "colspan=\"2\"", "rowspan=\"2\"", "start=\"2\""], "answer_index": 1, "explanation": "colspan cho biết ô kéo dài qua bao nhiêu cột."}, {"level": "TH", "stem": "Một ô cần kéo dài qua hai hàng liên tiếp trong bảng. Thuộc tính nào đáp ứng?", "options": ["rowspan=\"2\"", "colspan=\"2\"", "type=\"2\"", "start=\"2\""], "answer_index": 0, "explanation": "rowspan cho biết ô kéo dài qua bao nhiêu hàng."}, {"level": "TH", "stem": "Trong <tr><th>Môn<\/th><td>Tin<\/td><td>12A<\/td><\/tr>, hàng này có bao nhiêu ô được khai báo?", "options": ["Một ô tiêu đề và một ô dữ liệu.", "Hai ô tiêu đề và một ô dữ liệu.", "Một ô tiêu đề và hai ô dữ liệu.", "Ba ô tiêu đề và không ô dữ liệu."], "answer_index": 2, "explanation": "Hàng gồm một th và hai td, tổng cộng ba ô."}, {"level": "TH", "stem": "Trong <ul><li>A<ul><li>B<\/li><\/ul><\/li><li>C<\/li><\/ul>, danh sách ngoài có bao nhiêu mục con trực tiếp?", "options": ["Một mục duy nhất là A.", "Hai mục là A và C.", "Một mục duy nhất là B.", "Ba mục là A, B và C."], "answer_index": 1, "explanation": "B thuộc danh sách con trong li A; mục trực tiếp của danh sách ngoài là A và C."}, {"level": "TH", "stem": "Một bảng hai cột có ô đầu hàng thứ nhất rowspan=\"2\". Hàng thứ hai cần khai báo thêm bao nhiêu ô để đủ lưới?", "options": ["Ba ô ở các cột mới.", "Hai ô ở cả hai cột.", "Không cần thêm ô nào.", "Một ô ở cột còn lại."], "answer_index": 3, "explanation": "Cột đầu hàng hai đã bị ô rowspan chiếm, chỉ còn khai báo ô ở cột thứ hai."}, {"level": "VD", "stem": "Trang cần danh sách ngoài gồm Học tập và Thể thao. Mục Học tập chứa danh sách con có Tin và Toán. Mã nào giữ đúng hai mục trực tiếp của danh sách ngoài và lồng danh sách con hợp lệ?", "options": ["<ul><li>Học tập<\/li><ul><li>Tin<\/li><li>Toán<\/li><\/ul><li>Thể thao<\/li><\/ul>", "<ul><li>Học tập<ul><li>Tin<\/li><li>Toán<\/li><\/ul><\/li><li>Thể thao<\/li><\/ul>", "<ul><li>Học tập<\/li><li>Tin<\/li><li>Toán<\/li><li>Thể thao<\/li><\/ul>", "<ul><li>Học tập<\/li><li>Thể thao<ul><li>Tin<\/li><li>Toán<\/li><\/ul><\/li><\/ul>"], "answer_index": 1, "explanation": "Danh sách con phải nằm trong li Học tập; đặt ngoài li hoặc gộp phẳng đều sai cấu trúc."}, {"level": "VD", "stem": "Bảng có ba cột. Hàng tiêu đề cần một ô Tổ hợp phủ cả ba cột; hàng dữ liệu sau chứa A, B, C ở ba ô riêng. Đoạn mã nào đáp ứng?", "options": ["<table><tr><th colspan=\"3\">Tổ hợp<\/th><\/tr><tr><td>A<\/td><td>B<\/td><td>C<\/td><\/tr><\/table>", "<table><tr><th rowspan=\"3\">Tổ hợp<\/th><\/tr><tr><td>A<\/td><td>B<\/td><td>C<\/td><\/tr><\/table>", "<table><tr><th colspan=\"2\">Tổ hợp<\/th><\/tr><tr><td>A<\/td><td>B<\/td><td>C<\/td><\/tr><\/table>", "<table><tr><th colspan=\"3\">Tổ hợp<\/th><\/tr><tr><td colspan=\"3\">A B C<\/td><\/tr><\/table>"], "answer_index": 0, "explanation": "Ô tiêu đề dùng colspan=\"3\"; hàng dữ liệu giữ ba ô riêng A, B, C."}, {"level": "VD", "stem": "Trang thuật ngữ đã có <dl><dt>HTML<\/dt><dd>Ngôn ngữ đánh dấu<\/dd><\/dl>. Cần bổ sung thuật ngữ CSS với giải thích Ngôn ngữ định dạng, giữ đúng cấu trúc danh sách mô tả. Cách nào đúng?", "options": ["Thêm <li>CSS<\/li><li>Ngôn ngữ định dạng<\/li> ngay trước <\/dl>.", "Thêm <dt>CSS<\/dt><dd>Ngôn ngữ định dạng<\/dd> ngay trước <\/dl>.", "Thêm <dd>CSS<\/dd><dt>Ngôn ngữ định dạng<\/dt> ngay trước <\/dl>.", "Thêm <td>CSS<\/td><td>Ngôn ngữ định dạng<\/td> ngay trước <\/dl>."], "answer_index": 1, "explanation": "Mỗi cặp thuật ngữ–giải thích gồm dt rồi dd, đặt trong dl."}, {"level": "VD", "stem": "Bảng điểm cần tên bảng Điểm kiểm tra, hàng tiêu đề gồm Môn và Điểm, ô Môn ở hàng dữ liệu chiếm hai hàng, cột Điểm lần lượt chứa 8 và 9. Mã nào đáp ứng đủ yêu cầu?", "options": ["<table><caption>Điểm kiểm tra<\/caption><tr><th>Môn<\/th><th>Điểm<\/th><\/tr><tr><td rowspan=\"2\">Tin<\/td><td>8<\/td><\/tr><tr><td>9<\/td><\/tr><\/table>", "<table><caption>Điểm kiểm tra<\/caption><tr><th>Môn<\/th><th>Điểm<\/th><\/tr><tr><td colspan=\"2\">Tin<\/td><td>8<\/td><\/tr><tr><td>9<\/td><\/tr><\/table>", "<table><title>Điểm kiểm tra<\/title><tr><th>Môn<\/th><th>Điểm<\/th><\/tr><tr><td rowspan=\"2\">Tin<\/td><td>8<\/td><\/tr><tr><td>9<\/td><\/tr><\/table>", "<table><caption>Điểm kiểm tra<\/caption><tr><th>Môn<\/th><th>Điểm<\/th><\/tr><tr><td rowspan=\"2\">Tin<\/td><td>8<\/td><\/tr><tr><td>Tin<\/td><td>9<\/td><\/tr><\/table>"], "answer_index": 0, "explanation": "caption đặt tên bảng, th cho hàng tiêu đề, rowspan=\"2\" cho ô Môn và hàng cuối chỉ khai báo ô Điểm."}, {"level": "VD", "stem": "AI viết danh sách các bước bắt đầu từ bước 3: <ol start=\"3\"><li>Chuẩn bị<\/li><\/ol><ul><li>Dụng cụ<\/li><\/ul><ol><li>Thực hiện<\/li><\/ol>. Yêu cầu: một danh sách có thứ tự duy nhất, mục Dụng cụ là danh sách con của Chuẩn bị, Thực hiện mang số 4. Mã sửa nào đúng?", "options": ["<ol start=\"3\"><li>Chuẩn bị<ul><li>Dụng cụ<\/li><\/ul><\/li><li>Thực hiện<\/li><\/ol>", "<ol start=\"3\"><li>Chuẩn bị<\/li><ul><li>Dụng cụ<\/li><\/ul><li>Thực hiện<\/li><\/ol>", "<ol><li>Chuẩn bị<ul><li>Dụng cụ<\/li><\/ul><\/li><li>Thực hiện<\/li><\/ol>", "<ul start=\"3\"><li>Chuẩn bị<ol><li>Dụng cụ<\/li><\/ol><\/li><li>Thực hiện<\/li><\/ul>"], "answer_index": 0, "explanation": "Giữ một ol start=\"3\", danh sách con nằm trong li Chuẩn bị, mục Thực hiện tự mang số 4."}], "tf": [{"stem": "Nhóm viết <ol start=\"4\"><li>Chuẩn bị<\/li><li>Thực hiện<\/li><li>Kiểm tra<\/li><\/ol>, không có CSS thay đổi kí hiệu danh sách.", "items": [{"level": "NB", "text": "ol dùng để tạo danh sách không có thứ tự.", "answer": false, "explanation": "ol là danh sách có thứ tự; ul mới là danh sách không thứ tự."}, {"level": "TH", "text": "Mục Thực hiện được đánh số 5 trong danh sách này.", "answer": true, "explanation": "start=\"4\" nên ba mục mang số 4, 5, 6."}, {"level": "TH", "text": "Có ba phần tử li là con trực tiếp của ol.", "answer": true, "explanation": "Cả ba mục đều nằm trực tiếp trong ol."}, {"level": "VD", "text": "Thêm type=\"A\" nhưng giữ start=\"4\" sẽ làm ba mục mang kí hiệu A, B, C.", "answer": false, "explanation": "start=\"4\" với type=\"A\" cho kí hiệu D, E, F."}]}, {"stem": "Một trang giới thiệu thuật ngữ gồm <dl><dt>HTML<\/dt><dd>Ngôn ngữ đánh dấu<\/dd><\/dl>. Nhóm muốn bổ sung thuật ngữ CSS và phần giải thích.", "items": [{"level": "NB", "text": "dt dùng để đánh dấu thuật ngữ trong danh sách mô tả.", "answer": true, "explanation": "dt chứa thuật ngữ, dd chứa phần mô tả."}, {"level": "TH", "text": "HTML đang là thuật ngữ được mô tả trong danh sách.", "answer": true, "explanation": "HTML nằm trong dt nên là thuật ngữ của cặp hiện có."}, {"level": "TH", "text": "Thay cặp dt, dd bổ sung bằng hai td vẫn giữ đúng cấu trúc danh sách mô tả.", "answer": false, "explanation": "td là ô bảng, không thuộc cấu trúc dl."}, {"level": "VD", "text": "Thêm <dd>CSS<\/dd><dt>Ngôn ngữ định dạng<\/dt> ngay trước <\/dl> sẽ bổ sung đúng cặp thuật ngữ và mô tả.", "answer": false, "explanation": "Thứ tự phải là dt chứa CSS rồi dd chứa phần giải thích."}]}, {"stem": "Nhóm cần tạo bảng có hai cột và hai hàng dữ liệu. Ô A ở hàng đầu chiếm cả hai hàng của cột thứ nhất; cột thứ hai lần lượt chứa B và C.", "items": [{"level": "NB", "text": "td là phần tử dùng để đánh dấu một hàng của bảng.", "answer": false, "explanation": "tr đánh dấu hàng; td là ô dữ liệu trong hàng."}, {"level": "TH", "text": "Ô A cần rowspan=\"2\" để chiếm hai hàng trong cột thứ nhất.", "answer": true, "explanation": "rowspan cho ô kéo dài qua các hàng liên tiếp."}, {"level": "TH", "text": "Mã <table><tr><td rowspan=\"2\">A<\/td><td>B<\/td><\/tr><tr><td>C<\/td><\/tr><\/table> giữ đúng lưới hai cột và các vị trí A, B, C.", "answer": true, "explanation": "Hàng hai chỉ khai báo ô C ở cột còn lại vì cột đầu đã bị A chiếm."}, {"level": "VD", "text": "Nếu đổi rowspan=\"2\" của ô A thành colspan=\"2\" mà giữ các ô còn lại, bảng vẫn đáp ứng mô tả vị trí A, B, C.", "answer": false, "explanation": "colspan làm A chiếm hai cột ở hàng đầu, phá vỡ lưới và vị trí B, C."}]}, {"stem": "Một danh sách câu lạc bộ sử dụng thẻ <ul> ngoài cùng có hai mục trực tiếp là Thể thao và Nghệ thuật. Riêng mục Thể thao chứa một danh sách con <ul> gồm hai mục là Bóng đá và Bơi.", "items": [{"level": "NB", "text": "Phần tử <li> được dùng để đánh dấu mỗi mục trong danh sách <ul>.", "answer": true, "explanation": "Mỗi mục của ul/ol là một li."}, {"level": "TH", "text": "Đặt danh sách con (Bóng đá và Bơi) ngay sau thẻ đóng <\/li> của mục Thể thao, trực tiếp trong <ul> ngoài cùng, vẫn giữ đúng cấu trúc lồng danh sách hợp lệ.", "answer": false, "explanation": "Danh sách con phải nằm trong li Thể thao, trước thẻ đóng <\/li> của nó."}, {"level": "TH", "text": "Nếu viết đúng cấu trúc lồng theo mô tả của đề bài, danh sách <ul> ngoài cùng có hai phần tử <li> là con trực tiếp.", "answer": true, "explanation": "Mục trực tiếp là Thể thao và Nghệ thuật; Bóng đá, Bơi thuộc danh sách con."}, {"level": "VD", "text": "Nếu nhóm viết mã là <ul><li>Thể thao<\/li><li>Bóng đá<\/li><li>Bơi<\/li><li>Nghệ thuật<\/li><\/ul> thì Bóng đá và Bơi vẫn là hai mục cấp con của Thể thao.", "answer": false, "explanation": "Viết phẳng như vậy cả bốn mục đều cùng cấp trong danh sách ngoài."}]}], "self_check": ["Tầng nền tảng (Câu 1–8): tôi phân biệt được ol, ul, dl và các thẻ bảng chưa?", "Tầng vững vàng (Câu 9–15): tôi đọc được start, type và đếm đúng mục/ô trực tiếp chưa?", "Tầng nâng cao (Câu 16–20): tôi tổ chức được danh sách lồng và bảng ghép ô giữ đúng lưới chưa?", "Lỗi tôi hay mắc: đặt danh sách con ngoài li, nhầm colspan với rowspan, hay khai báo thừa ô ở hàng bị ghép?"]}, {"number": 10, "title": "Tạo liên kết", "knowledge": {"NB": "Nhận biết phần tử a, thuộc tính href, id, URL tuyệt đối/tương đối và chức năng của target.", "TH": "Giải thích nội dung liên kết, đọc đường dẫn đơn giản, phân biệt href với src/alt và xác định đích của liên kết.", "VD": "Xác định đường dẫn qua thư mục kết hợp định danh; tạo liên kết bằng ảnh; cập nhật đích khi chuyển tệp."}, "example": {"question": "Trang pages/bai10.html cần liên kết về trang chủ index.html ở thư mục gốc. Viết mã liên kết với chữ nháy là Trang chủ.", "answer": "<a href=\"../index.html\">Trang chủ<\/a>", "explanation": "Trang đang ở trong pages nên ../ đi lên thư mục gốc, sau đó mới tới index.html; chữ Trang chủ là nội dung liên kết, không phải địa chỉ đích."}, "quick_ref": [{"item": "<a href=\"...\">chữ<\/a>", "meaning": "Tạo liên kết; href chứa địa chỉ đích, chữ giữa hai thẻ là nội dung nháy được"}, {"item": "href", "meaning": "Địa chỉ đích của liên kết trong phần tử a"}, {"item": "src", "meaning": "Nguồn của ảnh/tệp đa phương tiện, không dùng thay href trong a"}, {"item": "alt", "meaning": "Văn bản thay thế của ảnh, không phải địa chỉ đích"}, {"item": "id=\"muc\" và href=\"#muc\"", "meaning": "Đặt định danh đích và liên kết tới định danh đó"}, {"item": "../", "meaning": "Đi lên một thư mục cha trong đường dẫn tương đối"}, {"item": "https://...", "meaning": "URL tuyệt đối, ghi đầy đủ giao thức và máy chủ"}, {"item": "target=\"_blank\"", "meaning": "Yêu cầu mở đích trong ngữ cảnh duyệt mới, thường là thẻ mới"}], "hint": "Bước 1: Xác định vị trí trang chứa liên kết và vị trí tài nguyên đích. Bước 2: Đếm số cấp thư mục phải đi lên bằng ../ rồi viết phần đường dẫn còn lại. Bước 3: Kiểm tra lại href là đích, nội dung giữa hai thẻ a là chữ/ảnh nháy được, và #id khớp với id của phần tử đích.", "mcq": [{"level": "NB", "stem": "Để người đọc nháy vào một đoạn chữ và chuyển đến tài nguyên khác, em dùng phần tử nào?", "options": ["p", "a", "img", "head"], "answer_index": 1, "explanation": "Phần tử a tạo liên kết; p là đoạn văn, img chèn ảnh, head chứa thông tin của tài liệu."}, {"level": "NB", "stem": "Trong phần tử a, thuộc tính nào xác định địa chỉ đích của liên kết?", "options": ["alt (văn bản thay thế)", "src (nguồn của ảnh)", "href (địa chỉ đích)", "id (định danh phần tử)"], "answer_index": 2, "explanation": "href chứa địa chỉ đích; src chỉ nguồn ảnh, alt là văn bản thay thế, id là định danh."}, {"level": "NB", "stem": "Với <a href=\"gioithieu.html\">Giới thiệu<\/a>, phần nào là văn bản liên kết?", "options": ["Giới thiệu", "gioithieu.html", "href", "a"], "answer_index": 0, "explanation": "Nội dung giữa hai thẻ a là văn bản liên kết; gioithieu.html là giá trị của href."}, {"level": "NB", "stem": "Trong các giá trị href sau, giá trị nào là một URL tuyệt đối dùng HTTPS?", "options": ["../tin.html (đi lên thư mục cha)", "tin.html (tệp cùng thư mục hiện tại)", "pages/tin.html (tệp trong thư mục con)", "https://example.org/tin.html"], "answer_index": 3, "explanation": "URL tuyệt đối ghi đầy đủ giao thức https và tên máy chủ example.org; ba giá trị còn lại là đường dẫn tương đối."}, {"level": "NB", "stem": "Khi hai tệp index.html và lienhe.html cùng thư mục, href nào tạo liên kết tương đối từ index đến lienhe?", "options": ["../lienhe.html", "pages/lienhe.html", "lienhe.html", "#lienhe"], "answer_index": 2, "explanation": "Cùng thư mục chỉ cần ghi tên tệp đích; ../ đi lên thư mục cha, pages/ đi vào thư mục con, #lienhe trỏ tới định danh."}, {"level": "NB", "stem": "Trong đường dẫn tương đối, kí hiệu ../ có ý nghĩa nào?", "options": ["Đi lên một thư mục cha", "Đi xuống một thư mục con", "Chuyển về đầu trang hiện tại", "Chuyển đến một máy chủ khác"], "answer_index": 0, "explanation": "Mỗi ../ đi lên một cấp thư mục so với vị trí trang chứa liên kết."}, {"level": "NB", "stem": "Để liên kết đến phần tử có id=\"lienhe\" trên cùng trang, href cần là gì?", "options": [".lienhe", "/lienhe", "@lienhe", "#lienhe"], "answer_index": 3, "explanation": "Dấu # đứng trước giá trị id của phần tử đích trong cùng trang."}, {"level": "NB", "stem": "Thuộc tính nào thường dùng để đặt định danh đích trong trang HTML?", "options": ["alt", "id", "href", "src"], "answer_index": 1, "explanation": "id đặt định danh cho phần tử đích; href chứa địa chỉ liên kết, src chứa nguồn ảnh, alt là văn bản thay thế."}, {"level": "TH", "stem": "Xét <a href=\"tai_lieu.pdf\">Tài liệu<\/a>. Nhận xét nào đúng?", "options": ["Nháy chữ Tài liệu sẽ mở tệp tai_lieu.pdf", "Nháy chữ tai_lieu.pdf sẽ mở tệp Tài liệu", "Liên kết trỏ tới mục có id là tai_lieu.pdf", "Liên kết hiển thị ảnh có tên là Tài liệu"], "answer_index": 0, "explanation": "href chỉ tệp đích tai_lieu.pdf, nội dung giữa hai thẻ a là chữ nháy Tài liệu."}, {"level": "TH", "stem": "Muốn tạo liên kết có nội dung là một hình ảnh, cách làm nào phù hợp?", "options": ["Đặt phần tử a bên trong thuộc tính alt của ảnh", "Đặt địa chỉ đích làm tên thẻ của phần tử img", "Đặt phần tử a bên trong thuộc tính src của ảnh", "Đặt phần tử img bên trong phần tử a"], "answer_index": 3, "explanation": "Ảnh nằm giữa hai thẻ a sẽ trở thành nội dung nháy được của liên kết."}, {"level": "TH", "stem": "Trong site có index.html ở gốc và thư mục pages chứa on_tap.html, href từ index đến on_tap là gì?", "options": ["#pages/on_tap.html", "pages/on_tap.html", "../on_tap.html", "on_tap/pages.html"], "answer_index": 1, "explanation": "Từ gốc đi xuống thư mục pages rồi tới on_tap.html; không cần ../ vì trang chứa liên kết ở gốc."}, {"level": "TH", "stem": "Với cấu trúc trên, href từ pages/on_tap.html quay về index.html ở gốc là gì?", "options": ["index.html", "#index.html", "../index.html", "pages/index.html"], "answer_index": 2, "explanation": "Trang đang ở trong pages nên phải dùng ../ để lên gốc trước khi tới index.html."}, {"level": "TH", "stem": "Một học sinh viết <a src=\"bai7.html\">Bài 7<\/a> nhưng liên kết không hoạt động như mong muốn. Cần sửa thế nào?", "options": ["Thay src bằng alt để chỉ địa chỉ đích", "Thay src bằng id để chỉ địa chỉ đích", "Thay src bằng title để chỉ địa chỉ đích", "Thay src bằng href để chỉ địa chỉ đích"], "answer_index": 3, "explanation": "Trong phần tử a, địa chỉ đích đặt ở href; src là thuộc tính nguồn của img/đa phương tiện."}, {"level": "TH", "stem": "Hai trang trong cùng thư mục được liên kết bằng href=\"bai8.html\". Nhận xét nào đúng?", "options": ["Đây là URL tuyệt đối đã ghi đủ giao thức và máy chủ", "Đây là đường dẫn tương đối tính từ trang chứa nó", "Đây là tham chiếu tới phần tử có id là bai8.html", "Đây là đường dẫn luôn tính từ thư mục gốc website"], "answer_index": 1, "explanation": "href chỉ ghi tên tệp nên được tính tương đối từ vị trí trang chứa liên kết."}, {"level": "TH", "stem": "Cần mở đích liên kết trong ngữ cảnh duyệt mới, thường là thẻ mới, đồng thời giữ nguyên href. Giá trị target nào phù hợp?", "options": ["target=\"_blank\"", "target=\"_self\"", "target=\"_parent\"", "target=\"_top\""], "answer_index": 0, "explanation": "_blank yêu cầu ngữ cảnh duyệt mới; _self mở ngay trong ngữ cảnh hiện tại."}, {"level": "VD", "stem": "Site có index.html ở gốc, pages/bai8.html chứa <h2 id=\"luyentap\">Luyện tập<\/h2>. Từ index, mã nào liên kết đúng tới mục Luyện tập?", "options": ["<a href=\"bai8.html#luyentap\">Luyện tập<\/a>", "<a href=\"pages/bai8.html#luyentap\">Luyện tập<\/a>", "<a href=\"pages/#luyentap\">Luyện tập<\/a>", "<a href=\"#pages/bai8.html\">Luyện tập<\/a>"], "answer_index": 2, "explanation": "Đường dẫn phải gồm thư mục pages, tên tệp bai8.html rồi mới tới #luyentap là id trong tệp đó."}, {"level": "VD", "stem": "Trang index.html và thư mục images cùng cấp, images chứa logo.png. Cần nháy ảnh để đến gioithieu.html cùng cấp index. Mã nào đúng?", "options": ["<a src=\"gioithieu.html\"><img href=\"images/logo.png\" alt=\"Logo\"><\/a>", "<a href=\"gioithieu.html\"><img src=\"images/logo.png\" alt=\"Logo\"><\/a>", "<a href=\"images/logo.png\"><img src=\"gioithieu.html\" alt=\"Logo\"><\/a>", "<img href=\"gioithieu.html\"><a src=\"images/logo.png\">Logo<\/a>"], "answer_index": 1, "explanation": "href của a chỉ trang đích, src của img chỉ tệp ảnh trong images, img nằm trong a."}, {"level": "VD", "stem": "Liên kết <a href=\"#dau\">Về đầu mục<\/a> chưa chuyển đến mục mong muốn vì trang chưa có đích tương ứng. Cách bổ sung nào phù hợp?", "options": ["Thêm id=\"dau\" cho phần tử đích của mục", "Thêm alt=\"dau\" cho phần tử đích của mục", "Thêm href=\"dau\" cho phần tử đích của mục", "Thêm src=\"dau\" cho phần tử đích của mục"], "answer_index": 0, "explanation": "href=\"#dau\" cần một phần tử có id=\"dau\"; alt, href, src không tạo định danh đích."}, {"level": "VD", "stem": "Trong site có pages/tin.html và docs/hd.pdf, cả pages và docs cùng cấp ở gốc. href từ tin.html đến hd.pdf là gì?", "options": ["docs/hd.pdf", "pages/docs/hd.pdf", "../../hd.pdf", "../docs/hd.pdf"], "answer_index": 3, "explanation": "Từ pages phải lên gốc bằng ../ rồi vào docs; docs/hd.pdf sẽ tìm docs bên trong pages."}, {"level": "VD", "stem": "Site có index.html ở gốc và docs/hd.pdf. Trang gốc có <a href=\"docs/hd.pdf\">Hướng dẫn<\/a>. Nếu chỉ chuyển index.html vào pages, phải sửa gì để giữ đúng đích và chữ liên kết?", "options": ["Giữ href là docs/hd.pdf và giữ chữ Hướng dẫn", "Đổi href thành ../docs/hd.pdf và xóa chữ Hướng dẫn", "Đổi href thành ../docs/hd.pdf và giữ chữ Hướng dẫn", "Đổi href thành pages/docs/hd.pdf và giữ chữ Hướng dẫn"], "answer_index": 2, "explanation": "Sau khi chuyển vào pages, đường dẫn tương đối phải lên gốc bằng ../ rồi vào docs; chữ liên kết không cần đổi."}], "tf": [{"stem": "Website có index.html ở thư mục gốc, pages chứa on_tap.html và docs chứa huongdan.pdf. Các thư mục pages và docs cùng cấp với index.html.", "items": [{"level": "NB", "text": "Thuộc tính href của phần tử a xác định địa chỉ đích của liên kết.", "answer": true, "explanation": "href chứa địa chỉ tài nguyên đích sẽ mở khi nháy liên kết."}, {"level": "TH", "text": "Từ pages/on_tap.html, href=\"docs/huongdan.pdf\" trỏ đúng đến tệp hướng dẫn ở thư mục docs của website.", "answer": false, "explanation": "Đường dẫn này tìm thư mục docs bên trong pages; phải lên gốc trước bằng ../."}, {"level": "TH", "text": "Kí hiệu ../ trong đường dẫn tương đối biểu thị đi xuống một thư mục con.", "answer": false, "explanation": "../ biểu thị đi lên một thư mục cha so với trang chứa liên kết."}, {"level": "VD", "text": "Từ pages/on_tap.html, dùng <a href=\"../docs/huongdan.pdf\">Hướng dẫn<\/a> sẽ trỏ đúng tệp hướng dẫn.", "answer": true, "explanation": "../ lên thư mục gốc, sau đó vào docs và tới huongdan.pdf."}]}, {"stem": "Website có index.html ở thư mục gốc và pages/on_tap.html ở thư mục con pages. Trong on_tap.html có <h2 id=\"baitap\">Bài tập<\/h2>. Nhóm cần tạo liên kết đến mục này trong cùng trang và từ index.html.", "items": [{"level": "NB", "text": "Thuộc tính alt dùng để đặt định danh đích cho phần tử h2.", "answer": false, "explanation": "Định danh đích đặt bằng id; alt là văn bản thay thế của ảnh."}, {"level": "TH", "text": "Giá trị href=\"#baitap\" là đường dẫn đến một tệp có tên baitap trong thư mục hiện tại.", "answer": false, "explanation": "#baitap trỏ tới phần tử có id=\"baitap\" trong trang, không phải một tệp."}, {"level": "TH", "text": "Trong href=\"pages/on_tap.html#baitap\", phần sau dấu # chỉ định danh của mục trong tệp on_tap.html.", "answer": true, "explanation": "Phần trước # xác định tệp, phần sau # xác định id của mục trong tệp."}, {"level": "VD", "text": "Trong cùng trang on_tap.html dùng href=\"#baitap\", còn từ index.html dùng href=\"pages/on_tap.html#baitap\" thì cả hai đều tới đúng mục Bài tập.", "answer": true, "explanation": "Liên kết nội bộ chỉ cần #id; từ trang khác phải ghi thêm đường dẫn tới tệp chứa mục."}]}, {"stem": "Trang index.html nằm cùng cấp gioithieu.html và thư mục images chứa logo.png. Nhóm cần dùng ảnh logo làm nội dung liên kết sang trang giới thiệu.", "items": [{"level": "NB", "text": "Trong phần tử a, href và nội dung giữa hai thẻ luôn phải là cùng một chuỗi.", "answer": false, "explanation": "href là địa chỉ đích; nội dung giữa hai thẻ có thể là chữ hoặc ảnh khác với địa chỉ."}, {"level": "TH", "text": "src của img chỉ nguồn ảnh hiển thị, còn href của a chỉ tài nguyên đích sẽ mở.", "answer": true, "explanation": "Hai thuộc tính đảm nhận hai vai trò khác nhau trong liên kết bằng ảnh."}, {"level": "TH", "text": "Đổi alt của img thành Logo trường vẫn giữ nguyên tệp ảnh và đích liên kết nếu không sửa src và href.", "answer": true, "explanation": "alt chỉ là văn bản thay thế, không quyết định tệp ảnh hay đích liên kết."}, {"level": "VD", "text": "Mã <a href=\"images/logo.png\"><img src=\"gioithieu.html\" alt=\"Logo lớp\"><\/a> đáp ứng yêu cầu nháy ảnh logo để sang trang giới thiệu.", "answer": false, "explanation": "href và src đã bị đổi chỗ: href phải là gioithieu.html, src phải là images/logo.png."}]}, {"stem": "Nhóm cần liên kết từ trang hiện tại đến https://example.org/tinhoc.html và muốn người dùng mở liên kết trong ngữ cảnh duyệt mới.", "items": [{"level": "NB", "text": "Địa chỉ https://example.org/tinhoc.html là một URL tuyệt đối.", "answer": true, "explanation": "Địa chỉ ghi đầy đủ giao thức https và tên máy chủ example.org."}, {"level": "TH", "text": "Văn bản liên kết có thể khác với chuỗi URL đích.", "answer": true, "explanation": "Chữ hiển thị giữa hai thẻ a không bắt buộc trùng với địa chỉ trong href."}, {"level": "TH", "text": "Trong <a href=\"https://example.org/tinhoc.html\" target=\"_self\">Tài liệu<\/a>, _self yêu cầu mở đích trong ngữ cảnh duyệt mới.", "answer": false, "explanation": "_self mở đích trong ngữ cảnh hiện tại; _blank mới yêu cầu ngữ cảnh mới."}, {"level": "VD", "text": "Mã <a href=\"https://example.org/tinhoc.html\" target=\"_self\">Tài liệu<\/a> đáp ứng đồng thời chữ nháy Tài liệu và yêu cầu mở trong ngữ cảnh duyệt mới.", "answer": false, "explanation": "Chữ nháy đúng nhưng target phải là _blank, không phải _self."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): phân biệt được a/href/id và ý nghĩa của ../, #id chưa?", "Tầng vững vàng (Câu 9–15, ý c): đọc được mã liên kết và tự viết đường dẫn lên/xuống một cấp thư mục chưa?", "Tầng nâng cao (Câu 16–20, ý d): phối hợp được đường dẫn, định danh và liên kết bằng ảnh trong cùng một yêu cầu chưa?", "Lỗi thường gặp của em là nhầm href với src/alt, thiếu ../ hay quên đặt id cho đích?"]}, {"number": 11, "title": "Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", "knowledge": {"NB": "Nhận biết img, audio, video, iframe, source và các thuộc tính src, alt, width, height, controls, poster, autoplay.", "TH": "Giải thích điều khiển phát, văn bản thay thế, kích thước hiển thị, tỉ lệ ảnh và các bước kiểm tra nguồn.", "VD": "Phối hợp đường dẫn, thuộc tính và kích thước; sửa mã để giữ đúng nguồn, tỉ lệ và yêu cầu phát."}, "example": {"question": "Trang pages/gioithieu.html cần chèn ảnh images/santruong.jpg ở thư mục gốc, rộng 300, giữ tỉ lệ gốc và có văn bản thay thế Sân trường. Viết mã phù hợp.", "answer": "<img src=\"../images/santruong.jpg\" width=\"300\" alt=\"Sân trường\">", "explanation": "../ đưa đường dẫn từ pages lên gốc rồi vào images; chỉ đặt width, không đặt height để trình duyệt giữ tỉ lệ gốc; alt cung cấp văn bản thay thế."}, "quick_ref": [{"item": "<img src=\"...\" alt=\"...\">", "meaning": "Chèn ảnh; src chỉ tệp ảnh, alt là văn bản thay thế"}, {"item": "width / height", "meaning": "Chiều rộng / chiều cao hiển thị của ảnh hoặc khung nhúng"}, {"item": "<audio src=\"...\" controls>", "meaning": "Chèn âm thanh kèm nút điều khiển phát"}, {"item": "<video src=\"...\" controls poster=\"...\">", "meaning": "Chèn video; poster là ảnh đại diện khi chưa phát"}, {"item": "controls", "meaning": "Hiển thị nút phát, tạm dừng và điều khiển của audio/video"}, {"item": "autoplay", "meaning": "Yêu cầu tự phát; trình duyệt có thể chặn theo chính sách"}, {"item": "<source> trong <video>", "meaning": "Cung cấp thêm nguồn video để trình duyệt lựa chọn"}, {"item": "<iframe src=\"...\" width=\"...\" height=\"...\">", "meaning": "Nhúng tài nguyên khác vào một vùng trong trang"}], "hint": "Bước 1: Xác định đúng phần tử (img/audio/video/iframe) và thuộc tính nguồn src. Bước 2: Viết đường dẫn tính từ trang chứa mã, dùng ../ khi phải lên thư mục cha. Bước 3: Kiểm tra yêu cầu phụ: alt, controls/poster, và chỉ đặt một chiều kích thước nếu cần giữ tỉ lệ ảnh.", "mcq": [{"level": "NB", "stem": "Để chèn hình ảnh vào nội dung trang HTML, phần tử nào được dùng?", "options": ["video", "audio", "img", "iframe"], "answer_index": 2, "explanation": "img chèn ảnh; audio chèn âm thanh, video chèn phim, iframe nhúng tài nguyên khác."}, {"level": "NB", "stem": "Đối với phần tử img, thuộc tính nào chỉ địa chỉ tệp ảnh cần hiển thị?", "options": ["src", "href", "alt", "id"], "answer_index": 0, "explanation": "src chứa đường dẫn tệp ảnh; href dùng trong a, alt là văn bản thay thế."}, {"level": "NB", "stem": "Khi ảnh không tải được, thuộc tính nào cung cấp văn bản thay thế có ý nghĩa?", "options": ["width", "height", "src", "alt"], "answer_index": 3, "explanation": "alt cung cấp văn bản thay thế cho ảnh khi ảnh không hiển thị được."}, {"level": "NB", "stem": "Cặp thuộc tính nào dùng để đặt chiều rộng và chiều cao hiển thị của ảnh?", "options": ["controls và poster", "width và height", "src và alt", "href và target"], "answer_index": 1, "explanation": "width đặt chiều rộng, height đặt chiều cao hiển thị."}, {"level": "NB", "stem": "Một trang cần chèn bản ghi âm thuyết minh kèm nút phát. Phần tử nào phù hợp?", "options": ["audio", "video", "img", "iframe"], "answer_index": 0, "explanation": "audio chèn tệp âm thanh; video dành cho phim, img cho ảnh, iframe cho khung nhúng."}, {"level": "NB", "stem": "Khi muốn trình duyệt hiển thị các nút phát và tạm dừng cho audio hoặc video, em thêm thuộc tính nào?", "options": ["alt (văn bản thay thế)", "poster (ảnh đại diện)", "width (chiều rộng)", "controls (nút điều khiển)"], "answer_index": 3, "explanation": "controls yêu cầu hiển thị giao diện điều khiển phát."}, {"level": "NB", "stem": "Trong phần tử video, thuộc tính nào chỉ ảnh đại diện khi video chưa phát?", "options": ["controls", "poster", "href", "height"], "answer_index": 1, "explanation": "poster chỉ tệp ảnh đại diện hiển thị trước khi video phát."}, {"level": "NB", "stem": "Khi cần nhúng một trang HTML khác vào một vùng trong trang hiện tại, em dùng phần tử nào?", "options": ["img", "audio", "iframe", "source"], "answer_index": 2, "explanation": "iframe tạo khung nội tuyến để nhúng tài nguyên khác vào trang."}, {"level": "TH", "stem": "Xét <img src=\"anh.png\" width=\"300\" alt=\"Sân trường\">. Thuộc tính width quy định điều gì?", "options": ["Chiều cao hiển thị là 300 CSS pixel", "Dung lượng tệp ảnh tối đa là 300 byte", "Độ phân giải gốc của ảnh là 300 dpi", "Chiều rộng hiển thị là 300 CSS pixel"], "answer_index": 3, "explanation": "width quy định chiều rộng hiển thị, không quy định dung lượng hay độ phân giải gốc."}, {"level": "TH", "stem": "Một ảnh gốc 800×400 được đặt width=\"200\", không có CSS hay height can thiệp. Chiều cao hiển thị dự kiến là bao nhiêu?", "options": ["400 CSS pixel", "100 CSS pixel", "200 CSS pixel", "800 CSS pixel"], "answer_index": 1, "explanation": "Tỉ lệ gốc 2:1 nên rộng 200 thì cao 100 khi chỉ đặt width."}, {"level": "TH", "stem": "Với <audio src=\"amthanh.mp3\" controls><\/audio>, nhận xét nào đúng?", "options": ["Tệp âm thanh trở thành liên kết sang trang khác", "Tệp âm thanh được nhúng thành một ảnh tĩnh", "Tệp âm thanh có giao diện điều khiển phát", "Tệp âm thanh được đặt ảnh đại diện poster"], "answer_index": 2, "explanation": "controls hiển thị nút điều khiển; poster là thuộc tính của video, không phải audio."}, {"level": "TH", "stem": "Khi muốn cung cấp nhiều nguồn video cho trình duyệt lựa chọn, cách nào phù hợp?", "options": ["Đặt các phần tử source bên trong video", "Đặt các phần tử video bên trong img", "Đặt các phần tử source bên trong title", "Đặt các phần tử audio bên trong meta"], "answer_index": 0, "explanation": "Nhiều phần tử source đặt trong video cung cấp các nguồn thay thế cho trình duyệt."}, {"level": "TH", "stem": "Một trang đặt autoplay cho video nhưng trình duyệt không tự phát. Giải thích nào phù hợp?", "options": ["Video có autoplay luôn bị đổi thành tệp âm thanh", "Trình duyệt có thể áp dụng chính sách chặn tự phát", "Autoplay chỉ có tác dụng thay đổi chiều cao video", "Video có autoplay luôn bỏ qua đường dẫn nguồn"], "answer_index": 1, "explanation": "autoplay chỉ là yêu cầu tự phát; trình duyệt có thể chặn theo chính sách của nó."}, {"level": "TH", "stem": "Với <iframe src=\"gioithieu.html\" width=\"600\" height=\"400\"><\/iframe>, vùng nhúng được đặt kích thước nào?", "options": ["Rộng 400 và cao 400 CSS pixel", "Rộng 600 và cao 600 CSS pixel", "Rộng 600 và cao 400 CSS pixel", "Rộng 400 và cao 600 CSS pixel"], "answer_index": 2, "explanation": "width là chiều rộng 600, height là chiều cao 400 của khung nhúng."}, {"level": "TH", "stem": "Xét <video src=\"media/phim.mp4\" controls poster=\"images/bia.jpg\"><\/video>. Trước khi phát, người xem thấy gì?", "options": ["Ảnh bia.jpg cùng nút điều khiển phát video", "Ảnh phim.mp4 cùng nút điều khiển phát video", "Trang bia.jpg được nhúng trong khung nội tuyến", "Tệp phim.mp4 tự phát ngay khi trang vừa mở"], "answer_index": 0, "explanation": "poster hiển thị ảnh đại diện trước khi phát, controls hiển thị nút điều khiển; mã không có autoplay."}, {"level": "VD", "stem": "Trang pages/gioithieu.html cần chèn phim media/gioithieu.mp4; pages và media cùng nằm ở gốc site. Mã nào vừa đúng đường dẫn vừa hiện điều khiển video?", "options": ["<video src=\"media/gioithieu.mp4\" controls><\/video>", "<video src=\"../media/gioithieu.mp4\" autoplay><\/video>", "<video href=\"../media/gioithieu.mp4\" controls><\/video>", "<video src=\"../media/gioithieu.mp4\" controls><\/video>"], "answer_index": 3, "explanation": "Từ pages phải lên gốc bằng ../ rồi vào media; nguồn video đặt ở src và cần controls để hiện nút điều khiển."}, {"level": "VD", "stem": "Trang có <img src=\"anh.jpg\" width=\"900\" height=\"600\" alt=\"Ảnh lớp\">. Cần ảnh rộng 300, giữ tỉ lệ gốc 900:600 và giữ văn bản thay thế, không có CSS khác. Cách sửa nào phù hợp?", "options": ["Đổi width=\"300\" và đổi height=\"300\", giữ alt", "Giữ width=\"900\", chỉ đổi height=\"300\", giữ alt", "Đổi width=\"300\", bỏ height và giữ nguyên alt", "Đổi width=\"300\", giữ height=\"600\" và giữ alt"], "answer_index": 2, "explanation": "Chỉ đặt width=\"300\" và bỏ height để trình duyệt tự giữ tỉ lệ 3:2, chiều cao thành 200."}, {"level": "VD", "stem": "Trang pages/tin.html có <img src=\"images/anh.jpg\" alt=\"Ảnh lớp\"> nhưng chỉ hiện văn bản thay thế; thư mục images nằm ở gốc site. Sửa thế nào để ảnh hiển thị?", "options": ["Đổi src thành ../images/anh.jpg, giữ nguyên alt", "Đổi alt thành ../images/anh.jpg, giữ nguyên src", "Đổi src thành pages/images/anh.jpg, giữ alt", "Đổi alt thành Ảnh lớp mới, giữ nguyên src"], "answer_index": 0, "explanation": "Đường dẫn hiện tại tìm images bên trong pages; phải dùng ../ để lên gốc rồi vào images."}, {"level": "VD", "stem": "Một bạn viết <iframe href=\"CLB.html\" width=\"600\" height=\"400\"><\/iframe> nhưng khung chưa tải đúng trang. Sửa trực tiếp nào phù hợp mà vẫn giữ kích thước khung?", "options": ["Thay href bằng alt để chỉ nguồn trang nhúng", "Thay width bằng src để chỉ nguồn trang nhúng", "Thay height bằng src để chỉ nguồn trang nhúng", "Thay href bằng src để chỉ nguồn trang nhúng"], "answer_index": 3, "explanation": "Nguồn của iframe đặt ở src; thay width hoặc height sẽ làm mất kích thước khung."}, {"level": "VD", "stem": "Trang pages/clb.html cần chèn ảnh images/logo.png ở gốc site, rộng 200, giữ tỉ lệ gốc, văn bản thay thế Logo CLB. Mã nào đáp ứng đầy đủ?", "options": ["<img src=\"images/logo.png\" width=\"200\" alt=\"Logo CLB\">", "<img src=\"../images/logo.png\" width=\"200\" alt=\"Logo CLB\">", "<img href=\"../images/logo.png\" width=\"200\" alt=\"Logo CLB\">", "<img src=\"../images/logo.png\" width=\"200\" height=\"200\" alt=\"Logo CLB\">"], "answer_index": 1, "explanation": "Đường dẫn cần ../ để lên gốc, nguồn ảnh đặt ở src, chỉ đặt width để giữ tỉ lệ và alt đúng yêu cầu."}], "tf": [{"stem": "Một ảnh gốc có kích thước 1200×800 được chèn bằng <img src=\"images/santruong.jpg\" width=\"300\" alt=\"Sân trường\">. Không có CSS hoặc thuộc tính khác can thiệp kích thước.", "items": [{"level": "NB", "text": "Thuộc tính width dùng để chỉ địa chỉ tệp ảnh cần hiển thị.", "answer": false, "explanation": "Địa chỉ tệp ảnh đặt ở src; width đặt chiều rộng hiển thị."}, {"level": "TH", "text": "Thuộc tính alt cung cấp văn bản thay thế có ý nghĩa cho ảnh.", "answer": true, "explanation": "alt là văn bản thay thế khi ảnh không hiển thị được."}, {"level": "TH", "text": "Chiều cao hiển thị dự kiến của ảnh là 300 CSS pixel.", "answer": false, "explanation": "Tỉ lệ gốc 3:2, rộng 300 nên cao 200 khi không đặt height."}, {"level": "VD", "text": "Đổi width thành 450 và bỏ thuộc tính height sẽ giữ đúng tỉ lệ ảnh gốc 1200:800.", "answer": true, "explanation": "Chỉ đặt một chiều kích thước thì trình duyệt tự tính chiều còn lại theo tỉ lệ gốc."}]}, {"stem": "Nhóm chèn video bằng <video src=\"media/huongdan.mp4\" controls poster=\"images/bia.jpg\"><\/video>. Tệp ảnh và video tồn tại đúng đường dẫn.", "items": [{"level": "NB", "text": "Thuộc tính poster chỉ ảnh đại diện của video khi chưa phát.", "answer": true, "explanation": "poster chứa đường dẫn ảnh đại diện của video."}, {"level": "TH", "text": "Thuộc tính controls dùng để thay đổi đường dẫn tệp video được nạp.", "answer": false, "explanation": "controls chỉ hiển thị nút điều khiển; đường dẫn video đặt ở src."}, {"level": "TH", "text": "Thay src của video bằng images/moi.jpg là cách đổi ảnh đại diện mà vẫn giữ video nguồn.", "answer": false, "explanation": "Thay src sẽ đổi nguồn video; muốn đổi ảnh đại diện phải sửa poster."}, {"level": "VD", "text": "Muốn đổi ảnh đại diện sang images/moi.jpg và giữ nút điều khiển, cần sửa poster đồng thời giữ controls và src hiện tại.", "answer": true, "explanation": "Chỉ poster thay đổi; src giữ nguyên video và controls giữ nút điều khiển."}]}, {"stem": "Website có index.html và thư mục audio chứa baihat.mp3. Nhóm cần chèn tệp âm thanh, hiện nút điều khiển và không chủ động yêu cầu tự phát.", "items": [{"level": "NB", "text": "Phần tử audio dùng để chèn một ảnh tĩnh vào trang.", "answer": false, "explanation": "audio chèn âm thanh; ảnh tĩnh chèn bằng img."}, {"level": "TH", "text": "Không thêm autoplay có nghĩa là người viết không chủ động yêu cầu tự phát bằng thuộc tính này.", "answer": true, "explanation": "autoplay là thuộc tính yêu cầu tự phát; không ghi thì không có yêu cầu đó."}, {"level": "TH", "text": "Mã <audio src=\"audio/baihat.mp3\" controls><\/audio> yêu cầu hiện điều khiển nhưng không thêm yêu cầu autoplay.", "answer": true, "explanation": "controls hiện nút điều khiển và mã không chứa autoplay."}, {"level": "VD", "text": "Mã <audio src=\"audio/baihat.mp3\" controls autoplay><\/audio> đáp ứng yêu cầu không chủ động yêu cầu tự phát.", "answer": false, "explanation": "Mã có autoplay nên đã chủ động yêu cầu tự phát, trái yêu cầu."}]}, {"stem": "Nhóm cần nhúng CLB.html cùng thư mục vào trang hiện tại bằng một khung rộng 600, cao 400 CSS pixel; đồng thời phân biệt khung nhúng với liên kết mở trang.", "items": [{"level": "NB", "text": "Phần tử iframe tạo một khung nội tuyến để nhúng tài nguyên khác.", "answer": true, "explanation": "iframe nhúng tài nguyên khác vào một vùng trong trang hiện tại."}, {"level": "TH", "text": "Thuộc tính src của iframe xác định tài nguyên hiển thị trong khung.", "answer": true, "explanation": "src chứa địa chỉ trang/tài nguyên được nhúng trong iframe."}, {"level": "TH", "text": "Thay iframe bằng <a href=\"CLB.html\">CLB<\/a> vẫn tạo vùng nhúng có cùng kích thước.", "answer": false, "explanation": "a tạo liên kết để nháy chuyển trang, không tạo vùng nhúng trong trang."}, {"level": "VD", "text": "Mã <iframe src=\"CLB.html\" width=\"400\" height=\"600\"><\/iframe> đáp ứng đồng thời yêu cầu nguồn trang và kích thước rộng 600, cao 400.", "answer": false, "explanation": "Nguồn đúng nhưng width và height đã bị đổi chỗ so với yêu cầu."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): phân biệt được img/audio/video/iframe và src/alt/controls/poster chưa?", "Tầng vững vàng (Câu 9–15, ý c): dự đoán được kích thước ảnh theo tỉ lệ và giải thích được controls, poster, autoplay chưa?", "Tầng nâng cao (Câu 16–20, ý d): phối hợp được đường dẫn ../, thuộc tính nguồn và kích thước trong cùng một mã chưa?", "Khi ảnh/video không hiện, em kiểm tra đường dẫn tính từ trang đang mở trước hay kiểm tra alt/width trước?"]}, {"number": 12, "title": "Tạo biểu mẫu", "knowledge": {"NB": "Nhận biết form, input, label, textarea, select/option, fieldset/legend và các kiểu dữ liệu nhập cơ bản.", "TH": "Phân biệt id, name, value; đọc liên kết nhãn, cơ chế gửi dữ liệu và giới hạn của giao diện HTML.", "VD": "Sửa đồng thời nhãn và khóa gửi; thiết kế nhóm lựa chọn; điều chỉnh đích xử lí theo thư mục."}, "example": {"question": "Viết mã cho ô nhập họ tên có nhãn nháy được và dữ liệu gửi theo khóa hoten.", "answer": "<label for=\"hoten\">Họ tên<\/label> <input id=\"hoten\" name=\"hoten\" type=\"text\">", "explanation": "for của label khớp id của input nên nháy nhãn chọn được ô nhập; name=\"hoten\" là khóa của dữ liệu khi gửi biểu mẫu."}, "quick_ref": [{"item": "<form action=\"...\">", "meaning": "Vùng thu thập dữ liệu; action là địa chỉ xử lí khi gửi"}, {"item": "<input type=\"text/password\">", "meaning": "Ô nhập văn bản / ô nhập mật khẩu che kí tự hiển thị"}, {"item": "type=\"checkbox\" / type=\"radio\"", "meaning": "Chọn nhiều lựa chọn độc lập / chọn một trong một nhóm"}, {"item": "<label for=\"x\"> + id=\"x\"", "meaning": "Nhãn liên kết với điều khiển qua cặp for–id"}, {"item": "name", "meaning": "Tên khóa của dữ liệu khi gửi biểu mẫu; radio cùng nhóm dùng chung name"}, {"item": "value", "meaning": "Giá trị gắn với lựa chọn được gửi đi"}, {"item": "<textarea> / <select>+<option>", "meaning": "Ô nhập nhiều dòng / danh sách lựa chọn thả xuống"}, {"item": "<fieldset>+<legend>", "meaning": "Nhóm các điều khiển liên quan kèm tiêu đề nhóm"}], "hint": "Bước 1: Kiểm tra loại điều khiển có đúng yêu cầu chọn một hay chọn nhiều. Bước 2: Kiểm tra cặp for–id của nhãn và name là khóa gửi, value là giá trị gửi. Bước 3: Kiểm tra action trỏ đúng đích xử lí theo vị trí thư mục của trang chứa form.", "mcq": [{"level": "NB", "stem": "Khi tạo vùng thu thập dữ liệu người dùng trong HTML, em sử dụng phần tử nào?", "options": ["table", "iframe", "caption", "form"], "answer_index": 3, "explanation": "form là vùng thu thập dữ liệu người dùng để gửi đi xử lí."}, {"level": "NB", "stem": "Phần tử nào thường được dùng để tạo ô nhập dữ liệu một dòng với nhiều kiểu khác nhau?", "options": ["legend", "input", "label", "option"], "answer_index": 1, "explanation": "input tạo nhiều kiểu ô nhập một dòng tùy giá trị type."}, {"level": "NB", "stem": "Biểu mẫu cần ô nhập họ tên thông thường và ô nhập mật khẩu che kí tự. Cặp giá trị type nào phù hợp?", "options": ["text và password", "password và text", "checkbox và radio", "radio và checkbox"], "answer_index": 0, "explanation": "text nhập văn bản thường, password che kí tự khi hiển thị."}, {"level": "NB", "stem": "Khi người dùng được chọn nhiều sở thích độc lập, kiểu input nào phù hợp?", "options": ["submit", "password", "checkbox", "radio"], "answer_index": 2, "explanation": "checkbox cho phép chọn nhiều lựa chọn độc lập."}, {"level": "NB", "stem": "Khi người dùng chỉ được chọn một trong một nhóm phương án, kiểu input nào phù hợp?", "options": ["password", "radio", "checkbox", "text"], "answer_index": 1, "explanation": "radio trong cùng một nhóm chỉ cho chọn một phương án."}, {"level": "NB", "stem": "Phần tử nào cung cấp nhãn mô tả cho điều khiển nhập liệu?", "options": ["textarea", "select", "option", "label"], "answer_index": 3, "explanation": "label cung cấp nhãn mô tả và có thể liên kết với điều khiển qua for–id."}, {"level": "NB", "stem": "Biểu mẫu cần ô nhập ý kiến nhiều dòng và danh sách chọn lớp dạng thả xuống. Bộ phần tử nào phù hợp?", "options": ["input và label (ô nhập một dòng và nhãn)", "form và caption (biểu mẫu và tên bảng)", "textarea và select/option", "table và tr (bảng và hàng của bảng)"], "answer_index": 2, "explanation": "textarea nhập nhiều dòng; select cùng option tạo danh sách thả xuống."}, {"level": "NB", "stem": "Khi cần nhóm các điều khiển có liên quan thành một vùng có khung bao và tiêu đề nhóm, em dùng cặp phần tử nào?", "options": ["fieldset và legend", "select và option", "form và label", "textarea và input"], "answer_index": 0, "explanation": "fieldset nhóm các điều khiển liên quan, legend là tiêu đề của nhóm."}, {"level": "TH", "stem": "Xét <form action=\"luu.php\">...<\/form>. Thuộc tính action cho biết điều gì?", "options": ["Tên khóa của dữ liệu được gửi đi", "Nhãn hiển thị bên ngoài nút gửi biểu mẫu", "Địa chỉ xử lí dữ liệu khi gửi biểu mẫu", "Định danh riêng của biểu mẫu trong trang"], "answer_index": 2, "explanation": "action chỉ địa chỉ nhận và xử lí dữ liệu khi biểu mẫu được gửi."}, {"level": "TH", "stem": "Các nút radio cần được đặt như thế nào để cùng một nhóm chỉ chọn được một phương án?", "options": ["Dùng cùng nội dung văn bản nhãn", "Dùng cùng giá trị thuộc tính id", "Dùng cùng nội dung thuộc tính value", "Dùng cùng giá trị thuộc tính name"], "answer_index": 3, "explanation": "Radio cùng name thuộc cùng một nhóm chọn một; id của mỗi nút phải riêng."}, {"level": "TH", "stem": "Với <label for=\"hoten\">Họ tên<\/label>, điều khiển cần có thuộc tính nào để liên kết nhãn?", "options": ["name=\"hoten\"", "value=\"hoten\"", "id=\"hoten\"", "type=\"hoten\""], "answer_index": 2, "explanation": "for của label ghép với id của điều khiển, không ghép với name hay value."}, {"level": "TH", "stem": "Khi gửi biểu mẫu theo cách thông thường, thuộc tính nào là tên khóa của dữ liệu một input được gửi?", "options": ["name", "class", "title", "id"], "answer_index": 0, "explanation": "name là khóa đi kèm giá trị dữ liệu khi gửi; id dùng để định danh trong trang."}, {"level": "TH", "stem": "Trong <input type=\"radio\" name=\"khoi\" value=\"12\">, value có ý nghĩa nào?", "options": ["Nhãn hiển thị bên ngoài nút chọn radio", "Giá trị gắn với lựa chọn khi gửi biểu mẫu", "Địa chỉ đích nhận dữ liệu từ biểu mẫu", "Số lượng tối đa nút chọn trong biểu mẫu"], "answer_index": 1, "explanation": "Khi radio này được chọn, dữ liệu gửi đi theo khóa khoi với giá trị 12."}, {"level": "TH", "stem": "Muốn tạo nút gửi biểu mẫu bằng input, em dùng mã nào?", "options": ["<input type=\"text\" value=\"Gửi\">", "<input type=\"checkbox\" value=\"Gửi\">", "<input type=\"submit\" value=\"Gửi\">", "<input type=\"radio\" value=\"Gửi\">"], "answer_index": 2, "explanation": "type=\"submit\" tạo nút gửi; value là chữ hiển thị trên nút."}, {"level": "TH", "stem": "Một biểu mẫu chỉ có HTML với các ô nhập liệu, chưa có phần xử lí. Nhận xét nào đúng về việc lưu dữ liệu lâu dài?", "options": ["Label tự lưu mọi câu trả lời trên máy chủ web", "Input tự xây cơ sở dữ liệu khi người dùng gõ chữ", "Form tự tạo bảng tính khi người dùng gửi dữ liệu", "Cần thêm cơ chế xử lí và lưu dữ liệu phù hợp"], "answer_index": 3, "explanation": "HTML chỉ tạo giao diện thu thập; lưu trữ lâu dài cần phần xử lí phía nhận dữ liệu."}, {"level": "VD", "stem": "Form cần chọn tối đa một câu lạc bộ và gửi mã CLB theo khóa clb. Phương án nào đáp ứng mà vẫn cho mỗi radio một định danh riêng?", "options": ["Ba radio khác name, cùng value và cùng id", "Ba checkbox cùng name=\"clb\", khác value và khác id", "Ba radio cùng id=\"clb\", khác name và khác value", "Ba radio cùng name=\"clb\", khác value và khác id"], "answer_index": 3, "explanation": "Radio cùng name để chọn một, khác value để phân biệt mã CLB, khác id để định danh riêng."}, {"level": "VD", "stem": "Form có <label for=\"email\">Email<\/label><input id=\"mail\" name=\"hoten\" type=\"text\">. Cần nháy nhãn để chọn ô nhập và gửi dữ liệu theo khóa email. Cách sửa nào đáp ứng cả hai?", "options": ["Đổi for thành mail; giữ name=\"hoten\"", "Đổi for thành mail; đổi name thành email", "Giữ for=\"email\"; đổi name thành email", "Đổi for thành hoten; đổi name thành email"], "answer_index": 1, "explanation": "for phải khớp id=\"mail\" để nhãn liên kết đúng, name phải là email để đúng khóa gửi."}, {"level": "VD", "stem": "Form ở thư mục gốc đang có action=\"nhap.html\" nhưng đích xử lí là luu.php nằm trong thư mục api ở gốc site. Cách sửa nào đúng mà không đổi khóa dữ liệu?", "options": ["Đổi action thành api/luu.php, giữ nguyên name", "Đổi action thành ../api/luu.php, giữ nguyên name", "Đổi name của form thành api/luu.php, giữ action", "Đổi value của nút gửi thành api/luu.php, giữ action"], "answer_index": 0, "explanation": "Từ thư mục gốc, đường dẫn tới tệp xử lí là api/luu.php; đích xử lí đặt ở action, không đặt ở name hay value."}, {"level": "VD", "stem": "Nhóm cần một vùng có tiêu đề Sở thích, trong đó học sinh chọn được nhiều môn yêu thích. Mã nào đáp ứng yêu cầu?", "options": ["<fieldset><legend>Sở thích<\/legend><input type=\"radio\" name=\"st\" value=\"tin\"> Tin <input type=\"radio\" name=\"st\" value=\"toan\"> Toán<\/fieldset>", "<fieldset><legend>Sở thích<\/legend><input type=\"checkbox\" name=\"st\" value=\"tin\"> Tin <input type=\"checkbox\" name=\"st\" value=\"toan\"> Toán<\/fieldset>", "<select><legend>Sở thích<\/legend><option value=\"tin\">Tin<\/option><option value=\"toan\">Toán<\/option><\/select>", "<form><label>Sở thích<\/label><input type=\"text\" name=\"st\" value=\"tin\"> Tin <input type=\"text\" name=\"st\" value=\"toan\"> Toán<\/form>"], "answer_index": 1, "explanation": "fieldset/legend tạo vùng có tiêu đề nhóm, checkbox cho phép chọn nhiều sở thích độc lập."}, {"level": "VD", "stem": "Form đăng kí cần: nhãn Họ tên nháy được, dữ liệu gửi theo khóa hoten; chọn một khối gửi theo khóa khoi. Mã nào đáp ứng đầy đủ?", "options": ["<label for=\"hoten\">Họ tên<\/label><input id=\"hoten\" name=\"hoten\" type=\"text\"> <input type=\"radio\" name=\"khoi\" value=\"11\"> 11 <input type=\"radio\" name=\"khoi\" value=\"12\"> 12", "<label for=\"hoten\">Họ tên<\/label><input id=\"ten\" name=\"hoten\" type=\"text\"> <input type=\"radio\" name=\"khoi\" value=\"11\"> 11 <input type=\"radio\" name=\"khoi\" value=\"12\"> 12", "<label for=\"hoten\">Họ tên<\/label><input id=\"hoten\" name=\"ten\" type=\"text\"> <input type=\"checkbox\" name=\"khoi\" value=\"11\"> 11 <input type=\"checkbox\" name=\"khoi\" value=\"12\"> 12", "<label for=\"hoten\">Họ tên<\/label><input id=\"hoten\" name=\"hoten\" type=\"text\"> <input type=\"radio\" name=\"k11\" value=\"11\"> 11 <input type=\"radio\" name=\"k12\" value=\"12\"> 12"], "answer_index": 0, "explanation": "for khớp id, name=\"hoten\" đúng khóa gửi, hai radio cùng name=\"khoi\" nên chỉ chọn một khối."}], "tf": [{"stem": "Biểu mẫu có <label for=\"hoten\">Họ tên<\/label><input id=\"hoten\" name=\"hoten\" type=\"text\">. Dữ liệu được gửi theo cơ chế biểu mẫu HTML thông thường.", "items": [{"level": "NB", "text": "Phần tử label dùng để cung cấp nhãn mô tả cho điều khiển nhập liệu.", "answer": true, "explanation": "label là nhãn mô tả của ô nhập họ tên."}, {"level": "TH", "text": "Thuộc tính for của label được ghép với name của input, không cần xét id.", "answer": false, "explanation": "for ghép với id của điều khiển; name là khóa dữ liệu khi gửi."}, {"level": "TH", "text": "Thuộc tính name=\"hoten\" xác định tên khóa cho dữ liệu ô nhập khi gửi.", "answer": true, "explanation": "Dữ liệu ô nhập được gửi theo khóa hoten."}, {"level": "VD", "text": "Nếu đổi id thành ten và đổi name thành ten nhưng giữ for=\"hoten\", nhãn vẫn liên kết đúng với ô nhập theo cơ chế for–id.", "answer": false, "explanation": "for=\"hoten\" không còn khớp id=\"ten\" nên nhãn mất liên kết với ô nhập."}]}, {"stem": "Form đăng kí cho phép chọn tối đa một khối 10, 11 hoặc 12 và chọn nhiều môn học yêu thích. Nhóm dự định dùng radio và checkbox; nếu gán id thì mỗi điều khiển phải có id riêng trong tài liệu.", "items": [{"level": "NB", "text": "Checkbox cho phép các lựa chọn độc lập, có thể chọn nhiều sở thích.", "answer": true, "explanation": "Mỗi checkbox chọn/bỏ chọn độc lập với các checkbox khác."}, {"level": "TH", "text": "Các radio khác name vẫn tự thuộc cùng một nhóm chỉ vì chúng nằm trong cùng form.", "answer": false, "explanation": "Radio chỉ cùng nhóm chọn một khi có cùng name."}, {"level": "TH", "text": "Ba radio khác name là thiết kế phù hợp để chỉ chọn một khối.", "answer": false, "explanation": "Khác name thì có thể chọn nhiều radio cùng lúc, trái yêu cầu chọn một khối."}, {"level": "VD", "text": "Dùng ba radio cùng name=\"khoi\", khác id và khác value, cùng các checkbox cho sở thích sẽ đáp ứng yêu cầu chọn một khối và định danh riêng hợp lệ.", "answer": true, "explanation": "Cùng name bảo đảm chọn một khối, khác id/value bảo đảm định danh và giá trị gửi riêng."}]}, {"stem": "Form cần ô nhận xét nhiều dòng, danh sách chọn lớp và nút gửi thông tin. Các lựa chọn lớp là 12A, 12B.", "items": [{"level": "NB", "text": "Phần tử textarea là phần tử chuyên tạo nút gửi biểu mẫu.", "answer": false, "explanation": "textarea tạo ô nhập nhiều dòng; nút gửi tạo bằng input type=\"submit\"."}, {"level": "TH", "text": "Trong select, mỗi option cung cấp một lựa chọn để người dùng chọn.", "answer": true, "explanation": "Mỗi option là một mục lựa chọn trong danh sách thả xuống."}, {"level": "TH", "text": "Đổi nút gửi từ type=\"submit\" thành type=\"text\" vẫn giữ chức năng gửi mặc định.", "answer": false, "explanation": "type=\"text\" tạo ô nhập văn bản, không còn là nút gửi."}, {"level": "VD", "text": "Mã <select name=\"lop\"><option value=\"12A\">12A<\/option><option value=\"12B\">12B<\/option><\/select> vừa tạo hai lựa chọn vừa đặt khóa dữ liệu là lop.", "answer": true, "explanation": "select có name=\"lop\" là khóa gửi, hai option là hai lựa chọn 12A và 12B."}]}, {"stem": "Một nhóm xây form có action=\"luu.php\" và ô <input type=\"password\" name=\"mk\">. Nhóm chỉ mới tạo giao diện HTML, chưa xây phần xử lí và lưu trữ.", "items": [{"level": "NB", "text": "Thuộc tính action của form xác định địa chỉ xử lí khi gửi biểu mẫu.", "answer": true, "explanation": "action chỉ nơi nhận và xử lí dữ liệu được gửi."}, {"level": "TH", "text": "Chỉ cần đặt type=\"password\" là dữ liệu chắc chắn được truyền và lưu an toàn dù chưa có phần xử lí.", "answer": false, "explanation": "password chỉ che kí tự hiển thị; an toàn truyền/lưu phụ thuộc cơ chế xử lí phía nhận."}, {"level": "TH", "text": "Việc ô password đã có name=\"mk\" chưa đủ để kết luận dữ liệu mật khẩu được truyền và lưu an toàn.", "answer": true, "explanation": "name chỉ là khóa dữ liệu, không bảo đảm an toàn truyền và lưu trữ."}, {"level": "VD", "text": "Nếu form vẫn ở thư mục gốc và tệp xử lí chuyển vào thư mục api ở gốc site, đổi action thành ../api/luu.php sẽ giữ đúng đích.", "answer": false, "explanation": "Form ở gốc nên action đúng là api/luu.php; ../ sẽ đi lên trên thư mục gốc."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): chọn đúng form/input/label/textarea/select/fieldset và kiểu type theo yêu cầu chưa?", "Tầng vững vàng (Câu 9–15, ý c): phân biệt được id, name, value và giải thích được giới hạn của biểu mẫu chỉ có HTML chưa?", "Tầng nâng cao (Câu 16–20, ý d): sửa đồng thời được nhãn, khóa gửi, nhóm lựa chọn và action theo thư mục chưa?", "Lỗi thường gặp của em là nhầm for–id với name, hay dùng checkbox/radio chưa đúng yêu cầu chọn một/chọn nhiều?"]}, {"number": 13, "title": "Khái niệm, vai trò của CSS", "knowledge": {"NB": "Nhận biết vai trò của CSS, cấu trúc quy tắc (bộ chọn, khối khai báo), cú pháp khai báo và các cách liên kết CSS (trong phần tử style, tệp .css ngoài bằng link).", "TH": "Đọc số khai báo và phạm vi bộ chọn; giải thích lợi ích của tệp CSS dùng chung; phát hiện lỗi cú pháp đơn giản.", "VD": "Kết hợp vị trí tệp với đường dẫn tương đối khi liên kết CSS; sửa quy tắc chung cho nhiều trang và nhiều loại phần tử."}, "example": {"question": "Trang index.html cùng thư mục với tệp main.css. Muốn mọi đoạn p có chữ xanh lá, cỡ 18px bằng CSS ngoài, cần viết gì trong head và trong main.css?", "answer": "Trong head: <link rel=\"stylesheet\" href=\"main.css\">. Trong main.css: p {color: green; font-size: 18px;}", "explanation": "link với rel=\"stylesheet\" và href trỏ tới tệp cùng thư mục; p là bộ chọn, khối khai báo gồm hai khai báo phân cách bằng dấu chấm phẩy."}, "quick_ref": [{"item": "CSS", "meaning": "Ngôn ngữ thiết lập cách trình bày cho nội dung HTML."}, {"item": "Quy tắc CSS", "meaning": "Gồm bộ chọn và khối khai báo đặt trong cặp ngoặc nhọn { }."}, {"item": "Khai báo", "meaning": "Có dạng thuộc tính: giá trị; các khai báo phân cách bằng dấu chấm phẩy."}, {"item": "p, h2 { }", "meaning": "Dấu phẩy: áp dụng cùng định dạng cho cả p và h2."}, {"item": "<style> trong head", "meaning": "Khai báo CSS ngay trong tệp HTML, chỉ dùng cho trang đó."}, {"item": "<link rel=\"stylesheet\" href=\"...\">", "meaning": "Liên kết tệp CSS ngoài (.css) với trang HTML."}, {"item": "Tệp CSS ngoài", "meaning": "Nhiều trang cùng dùng; sửa một nơi, cập nhật nhiều trang."}], "hint": "Bước 1: Xác định CSS nằm ở đâu (trong style hay tệp ngoài) và tệp HTML đang ở thư mục nào. Bước 2: Kiểm tra cú pháp từng khai báo (dấu hai chấm, dấu chấm phẩy) và phạm vi bộ chọn (dấu phẩy nghĩa là 'và'). Bước 3: Đối chiếu từng yêu cầu của đề với phương án, loại phương án chỉ đáp ứng một phần.", "mcq": [{"level": "NB", "stem": "Trong thiết kế web, chức năng chính của CSS là gì?", "options": ["Thiết lập cách trình bày cho nội dung HTML.", "Đánh dấu nội dung thành các phần tử trong tài liệu.", "Thu thập và lưu câu trả lời của biểu mẫu trên máy chủ.", "Điều khiển xử lí tương tác bằng các câu lệnh chương trình."], "answer_index": 0, "explanation": "CSS định dạng cách trình bày; đánh dấu cấu trúc là vai trò của HTML, lưu dữ liệu và xử lí tương tác thuộc về chương trình/máy chủ."}, {"level": "NB", "stem": "Một quy tắc CSS cơ bản gồm các thành phần chính nào?", "options": ["Điều kiện và các bước của vòng lặp.", "Tên tệp và đường dẫn thư mục cha.", "Tên bảng và các khóa của bản ghi.", "Bộ chọn và khối khai báo định dạng."], "answer_index": 3, "explanation": "Quy tắc CSS gồm bộ chọn (chọn phần tử) và khối khai báo trong { } (định dạng áp dụng)."}, {"level": "NB", "stem": "Trong p {color: red;}, thành phần nào là bộ chọn?", "options": ["color: red", "p", "color", "red"], "answer_index": 1, "explanation": "p đứng trước khối khai báo nên là bộ chọn; color là thuộc tính, red là giá trị."}, {"level": "NB", "stem": "Trong p {color: red;}, thành phần nào là tên thuộc tính CSS?", "options": ["{color: red;}", "red", "color", "p"], "answer_index": 2, "explanation": "Trong khai báo color: red, color là tên thuộc tính, red là giá trị được gán."}, {"level": "NB", "stem": "Trong h1 {color: blue;}, giá trị được gán cho thuộc tính color là gì?", "options": ["blue", "color", "h1", "style"], "answer_index": 0, "explanation": "Sau dấu hai chấm là giá trị: blue. h1 là bộ chọn, color là thuộc tính."}, {"level": "NB", "stem": "Trong một khai báo CSS, kí hiệu nào ngăn cách tên thuộc tính với giá trị?", "options": ["Dấu phẩy (,)", "Dấu chấm (.)", "Dấu bằng (=)", "Dấu hai chấm :"], "answer_index": 3, "explanation": "Khai báo viết dạng thuộc tính: giá trị, ví dụ color: red; dấu bằng không dùng trong CSS."}, {"level": "NB", "stem": "Khi viết nhiều khai báo trong cùng một khối CSS, kí hiệu nào được dùng để phân cách?", "options": ["Dấu hai chấm :", "Dấu chấm phẩy ;", "Dấu gạch chéo /", "Dấu thăng #"], "answer_index": 1, "explanation": "Các khai báo phân cách bằng dấu chấm phẩy, ví dụ {color: blue; font-size: 18px;}."}, {"level": "NB", "stem": "Khi lưu các quy tắc CSS thành tệp riêng, phần mở rộng thông dụng là gì?", "options": [".js", ".html", ".css", ".png"], "answer_index": 2, "explanation": "Tệp CSS ngoài có phần mở rộng .css; .js là JavaScript, .png là ảnh."}, {"level": "TH", "stem": "Quy tắc h1, h2 {color: red;} có tác dụng nào?", "options": ["Đặt chữ đỏ cho cả h1 và h2.", "Đặt nền đỏ cho cả h1 và h2.", "Chỉ đặt chữ đỏ cho h2 ngay sau h1.", "Chỉ đặt chữ đỏ cho h2 nằm trong h1."], "answer_index": 0, "explanation": "Dấu phẩy liệt kê hai bộ chọn cùng nhận một định dạng; color là màu chữ, không phải màu nền."}, {"level": "TH", "stem": "Quy tắc p {color: blue; font-size: 18px;} chứa bao nhiêu khai báo CSS?", "options": ["Bốn khai báo.", "Ba khai báo.", "Một khai báo.", "Hai khai báo."], "answer_index": 3, "explanation": "Có hai cặp thuộc tính: giá trị là color: blue và font-size: 18px."}, {"level": "TH", "stem": "Mã nào liên kết đúng tệp styles.css cùng thư mục với HTML?", "options": ["<link rel=\"stylesheet\" src=\"styles.css\">", "<link rel=\"stylesheet\" href=\"styles.css\">", "<style href=\"styles.css\"><\/style>", "<a rel=\"stylesheet\" href=\"styles.css\"><\/a>"], "answer_index": 1, "explanation": "Liên kết CSS ngoài dùng link với rel=\"stylesheet\" và href; link không dùng src, style không có href."}, {"level": "TH", "stem": "Một trường có nhiều trang cùng dùng tệp CSS ngoài. Lợi ích trực tiếp là gì?", "options": ["Mỗi trang phải chép lại toàn bộ quy tắc để nhận định dạng.", "Mỗi trang có thể bỏ liên kết CSS mà vẫn nhận mọi sửa đổi.", "Có thể sửa quy tắc dùng chung để cập nhật nhiều trang.", "Có thể dùng tệp CSS đó thay cho nội dung của các trang."], "answer_index": 2, "explanation": "Tệp dùng chung giúp sửa một nơi, mọi trang đã liên kết đều được cập nhật; bỏ liên kết thì trang không còn nhận định dạng."}, {"level": "TH", "stem": "Khi so sánh vai trò HTML và CSS, nhận xét nào phù hợp?", "options": ["HTML đánh dấu nội dung, CSS thiết lập cách trình bày.", "HTML thiết lập cách trình bày, CSS đánh dấu cấu trúc nội dung.", "HTML và CSS đều chỉ dùng để xử lí dữ liệu trên máy chủ.", "HTML và CSS đều chỉ dùng để điều khiển tương tác nháy nút."], "answer_index": 0, "explanation": "HTML tạo cấu trúc và nội dung, CSS trình bày nội dung đó; hai nhận xét còn lại thuộc về chương trình/máy chủ."}, {"level": "TH", "stem": "Phần head chứa <style>h2 {color: green;} p {color: gray;}<\/style> và trang không có CSS khác. Dự đoán hiển thị nào đúng?", "options": ["Tiêu đề h2 màu xám, đoạn p màu xanh lá.", "Cả tiêu đề h2 và đoạn p đều màu xanh lá.", "Cả tiêu đề h2 và đoạn p đều màu xám.", "Tiêu đề h2 màu xanh lá, đoạn p màu xám."], "answer_index": 3, "explanation": "Mỗi quy tắc áp dụng cho đúng loại phần tử ở bộ chọn: h2 nhận green, p nhận gray."}, {"level": "TH", "stem": "Một bạn viết p {color = red;}. Cách sửa cú pháp khai báo là gì?", "options": ["Thay dấu = bằng dấu ,", "Thay dấu = bằng dấu :", "Thay dấu = bằng dấu /", "Thay dấu = bằng dấu #"], "answer_index": 1, "explanation": "Thuộc tính và giá trị ngăn cách bằng dấu hai chấm: p {color: red;}."}, {"level": "VD", "stem": "Muốn mọi đoạn p và tiêu đề h2 đều có chữ xanh dương, quy tắc nào phù hợp?", "options": ["p > h2 {color: blue;}", "p + h2 {color: blue;}", "p, h2 {color: blue;}", "p h2 {color: blue;}"], "answer_index": 2, "explanation": "Dấu phẩy áp dụng cho cả p và h2 ở mọi vị trí; các dấu >, +, khoảng trắng chỉ chọn h2 theo quan hệ với p."}, {"level": "VD", "stem": "Trang pages/index.html cần dùng tệp css/main.css; pages và css cùng ở gốc site. Cần đặt link trong head và dùng đường dẫn tương đối nào?", "options": ["<link rel=\"stylesheet\" href=\"../css/main.css\">", "<link rel=\"stylesheet\" href=\"css/main.css\">", "<link rel=\"stylesheet\" src=\"../css/main.css\">", "<link rel=\"stylesheet\" href=\"../pages/css/main.css\">"], "answer_index": 0, "explanation": "Từ pages phải đi lên một cấp bằng ../ rồi vào css; link dùng href, không dùng src."}, {"level": "VD", "stem": "Trang có link đến main.css nhưng chưa xuất hiện định dạng mong muốn. Bước nào kiểm tra trực tiếp việc nạp tệp CSS ngoài?", "options": ["Đối chiếu tên lớp trong HTML trước khi kiểm tra tệp.", "Kiểm tra màu mặc định mà trình duyệt dùng cho văn bản.", "Đối chiếu tên trang trong title với tên tệp CSS ngoài.", "Kiểm tra rel, href và đường dẫn đến tệp CSS thực tế."], "answer_index": 3, "explanation": "Trước hết phải chắc chắn tệp CSS đã được nạp: đúng rel=\"stylesheet\", đúng href và đường dẫn tới tệp thật."}, {"level": "VD", "stem": "Hai trang đã nạp chung main.css. Tệp có p {color:red;} và h2 {color:black;}, không có CSS khác. Cần đổi mọi p và h2 ở cả hai trang sang xanh, vẫn dùng một quy tắc chung. Cách nào đúng?", "options": ["Chỉ dùng p {color:blue;} trong main.css.", "Dùng p, h2 {color:blue;} trong main.css.", "Dùng p h2 {color:blue;} trong main.css.", "Chỉ thêm h2 {color:blue;} vào một trang."], "answer_index": 1, "explanation": "Một quy tắc p, h2 trong tệp chung đổi cả hai loại phần tử ở cả hai trang; p h2 chỉ chọn h2 nằm trong p."}, {"level": "VD", "stem": "Site có thư mục pages chứa a.html, b.html và thư mục css chứa main.css ở gốc. Cần cả hai trang cùng nạp main.css và khi sửa định dạng chung chỉ sửa một nơi. Phương án nào đúng?", "options": ["Mỗi trang đặt href=\"css/main.css\"; sửa trong main.css.", "Một trang đặt href=\"../css/main.css\"; sửa trong trang đó.", "Mỗi trang đặt href=\"../css/main.css\"; sửa trong main.css.", "Một trang đặt href=\"css/main.css\"; sửa trong main.css."], "answer_index": 2, "explanation": "Cả hai trang đều ở trong pages nên cùng dùng ../css/main.css; sửa tệp chung thì cả hai trang cùng cập nhật."}], "tf": [{"stem": "Nhóm đặt trong head đoạn <style>p {color: blue; font-size: 18px;}<\/style>. Trang có ba đoạn p và chưa có quy tắc CSS khác.", "items": [{"level": "NB", "text": "p là bộ chọn của quy tắc CSS này.", "answer": true, "explanation": "p đứng trước khối khai báo nên là bộ chọn."}, {"level": "TH", "text": "Quy tắc có ba khai báo CSS vì trang có ba đoạn p.", "answer": false, "explanation": "Quy tắc chỉ có hai khai báo; số đoạn p không làm tăng số khai báo."}, {"level": "TH", "text": "Cả ba đoạn p đều nhận cỡ chữ 18px theo quy tắc.", "answer": true, "explanation": "Bộ chọn p áp dụng cho mọi phần tử p trong trang."}, {"level": "VD", "text": "Đổi riêng color thành 20px và giữ font-size:18px sẽ làm cỡ chữ cả ba đoạn thành 20px.", "answer": false, "explanation": "color nhận giá trị màu, không nhận 20px; muốn cỡ 20px phải đổi font-size."}]}, {"stem": "Website có index.html ở gốc và thư mục css chứa main.css. Nhóm muốn tách quy tắc định dạng thành tệp ngoài và dùng chung cho nhiều trang.", "items": [{"level": "NB", "text": "Tệp CSS ngoài thông thường có phần mở rộng .css.", "answer": true, "explanation": "Đó là phần mở rộng chuẩn của tệp CSS."}, {"level": "TH", "text": "Mỗi trang muốn dùng chung định dạng phải chép toàn bộ quy tắc vào phần tử style riêng.", "answer": false, "explanation": "Các trang chỉ cần cùng liên kết tới một tệp CSS ngoài, không phải chép quy tắc."}, {"level": "TH", "text": "Đặt <link rel=\"stylesheet\" href=\"main.css\"> trong head của index.html sẽ nạp đúng tệp css/main.css theo cấu trúc đã cho.", "answer": false, "explanation": "Tệp nằm trong thư mục css nên href phải là css/main.css."}, {"level": "VD", "text": "Đặt <link rel=\"stylesheet\" href=\"css/main.css\"> trong head của index.html và link tương tự ở các trang cùng cấp sẽ cho các trang dùng chung một tệp định dạng.", "answer": true, "explanation": "Đúng phần tử, đúng thuộc tính và đúng đường dẫn từ gốc site vào thư mục css."}]}, {"stem": "Nhóm cần áp dụng chữ đỏ cho mọi h1, h2 và h3 trong một trang. Các phần tử tiêu đề không nhất thiết chứa nhau.", "items": [{"level": "NB", "text": "Dấu phẩy trong danh sách bộ chọn có nghĩa là quan hệ con trực tiếp.", "answer": false, "explanation": "Dấu phẩy liệt kê các bộ chọn cùng nhận định dạng; quan hệ con trực tiếp dùng dấu >."}, {"level": "TH", "text": "Trong h1 {color:red;}, color là tên thuộc tính còn red là giá trị.", "answer": true, "explanation": "Khai báo có dạng thuộc tính: giá trị."}, {"level": "TH", "text": "Quy tắc h1, h2, h3 {background-color:red;} đáp ứng yêu cầu chữ đỏ cho cả ba loại tiêu đề.", "answer": false, "explanation": "background-color đặt màu nền; màu chữ phải dùng color."}, {"level": "VD", "text": "Nếu chỉ cần h1 và h2 chữ đỏ, h3 giữ mặc định, có thể dùng quy tắc h1, h2 {color:red;} khi không có CSS khác.", "answer": true, "explanation": "Danh sách bộ chọn chỉ gồm h1 và h2 nên h3 không bị tác động."}]}, {"stem": "AI đề xuất p {color=blue; font-size:18px;} trong tệp CSS. Nhóm cần sửa cú pháp và giữ nguyên yêu cầu chữ xanh dương cỡ 18px.", "items": [{"level": "NB", "text": "Dấu hai chấm phân cách tên thuộc tính và giá trị trong khai báo CSS.", "answer": true, "explanation": "Ví dụ color: blue; dùng dấu hai chấm, không dùng dấu bằng."}, {"level": "TH", "text": "Khối khai báo được đặt trong cặp ngoặc tròn ngay sau bộ chọn.", "answer": false, "explanation": "Khối khai báo đặt trong cặp ngoặc nhọn { }."}, {"level": "TH", "text": "Sửa thành p {blue:color; 18px:font-size;} vẫn đúng cú pháp khai báo cần dùng.", "answer": false, "explanation": "Thứ tự phải là thuộc tính trước, giá trị sau; cách viết này đảo ngược cả hai khai báo."}, {"level": "VD", "text": "Sửa thành p {color:blue; font-size:18px;} vừa khắc phục lỗi dấu phân cách vừa giữ đủ hai yêu cầu định dạng.", "answer": true, "explanation": "Cả hai khai báo đều đúng cú pháp và giữ nguyên màu, cỡ chữ yêu cầu."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): phân biệt được bộ chọn, thuộc tính, giá trị và cách liên kết CSS.", "Tầng vững vàng (Câu 9–15, ý c): đọc được phạm vi bộ chọn, số khai báo và phát hiện lỗi cú pháp.", "Tầng nâng cao (Câu 16–20, ý d): viết đúng đường dẫn tương đối tới tệp CSS và sửa quy tắc dùng chung.", "Lỗi thường gặp cần tự kiểm tra: dùng src thay href, dùng dấu bằng thay dấu hai chấm, nhầm dấu phẩy với quan hệ chứa nhau."]}, {"number": 14, "title": "Định dạng văn bản bằng CSS", "knowledge": {"NB": "Nhận biết thuộc tính định dạng văn bản (font-family, font-size, font-style, text-align, line-height, text-indent, text-decoration), đơn vị px/em/rem và bộ chọn .class, #id, *.", "TH": "Tính cỡ chữ và chiều cao dòng; đọc danh sách phông dự phòng, kế thừa màu chữ từ phần tử cha.", "VD": "Phối hợp nhiều yêu cầu trình bày; xử lí xung đột quy tắc theo thứ tự ưu tiên #id > .class > tên thẻ, thứ tự viết và !important, vẫn giữ các thuộc tính còn cần dùng."}, "example": {"question": "Đoạn văn có font-size: 16px; line-height: 1.5; và phần tử cha có font-size: 20px, đoạn văn đặt font-size: 0.9em. Tính chiều cao dòng ở trường hợp đầu và cỡ chữ ở trường hợp sau.", "answer": "Chiều cao dòng = 16 × 1.5 = 24px. Cỡ chữ theo em = 20 × 0.9 = 18px.", "explanation": "line-height không đơn vị nhân với cỡ chữ của chính phần tử; em trong font-size tham chiếu cỡ chữ của phần tử cha."}, "quick_ref": [{"item": "font-family / font-size", "meaning": "Chọn phông chữ / đặt cỡ chữ."}, {"item": "font-style: italic", "meaning": "Làm chữ nghiêng; font-weight đặt độ đậm."}, {"item": "text-align", "meaning": "Căn lề văn bản: left, center, right, justify."}, {"item": "line-height / text-indent", "meaning": "Chiều cao dòng / thụt đầu dòng thứ nhất."}, {"item": "text-decoration: underline", "meaning": "Gạch chân chữ; none để bỏ gạch chân."}, {"item": ".ten-lop / #ten-id / *", "meaning": "Chọn theo class / theo id / chọn mọi phần tử."}, {"item": "em / rem", "meaning": "em theo cỡ chữ phần tử cha; rem theo cỡ chữ phần tử gốc."}, {"item": "Ưu tiên bộ chọn", "meaning": "#id cao hơn .class, .class cao hơn tên thẻ; !important ghi đè khai báo thường."}], "hint": "Bước 1: Liệt kê từng yêu cầu trình bày và thuộc tính tương ứng. Bước 2: Nếu có nhiều quy tắc cùng tác động, xét !important trước, rồi mức ưu tiên #id > .class > tên thẻ, cuối cùng mới xét thứ tự viết. Bước 3: Kiểm tra các thuộc tính không xung đột vẫn được giữ nguyên.", "mcq": [{"level": "NB", "stem": "Khi cần chọn phông chữ trong CSS, em dùng thuộc tính nào?", "options": ["font-weight", "font-style", "font-family", "font-size"], "answer_index": 2, "explanation": "font-family chọn phông; font-size đặt cỡ, font-style đặt kiểu nghiêng, font-weight đặt độ đậm."}, {"level": "NB", "stem": "Trong CSS, để định dạng cho các phần tử HTML có thuộc tính class=\"noibat\", bộ chọn nào phù hợp?", "options": [".noibat", "#noibat", "*noibat", "noibat"], "answer_index": 0, "explanation": "Bộ chọn class bắt đầu bằng dấu chấm; dấu thăng dùng cho id, tên trần là bộ chọn tên thẻ."}, {"level": "NB", "stem": "Khi cần làm chữ nghiêng bằng CSS, khai báo nào phù hợp?", "options": ["font-family: italic;", "font-size: italic;", "font-weight: italic;", "font-style: italic;"], "answer_index": 3, "explanation": "italic là giá trị của font-style; các thuộc tính còn lại nhận tên phông, cỡ chữ hoặc độ đậm."}, {"level": "NB", "stem": "Trong CSS, để định dạng riêng cho phần tử HTML có thuộc tính id=\"tieude\", bộ chọn nào phù hợp?", "options": [".tieude", "#tieude", "*tieude", "tieude"], "answer_index": 1, "explanation": "Bộ chọn id bắt đầu bằng dấu thăng; dấu chấm dùng cho class."}, {"level": "NB", "stem": "Khi cần căn giữa các dòng văn bản trong một đoạn, em dùng khai báo nào?", "options": ["line-height: center;", "text-indent: center;", "text-align: center;", "font-style: center;"], "answer_index": 2, "explanation": "text-align điều khiển căn lề và nhận giá trị center; các thuộc tính còn lại không nhận center."}, {"level": "NB", "stem": "Khi cần điều chỉnh chiều cao dòng văn bản, em dùng thuộc tính nào?", "options": ["line-height", "font-weight", "text-align", "text-indent"], "answer_index": 0, "explanation": "line-height đặt chiều cao dòng; text-indent thụt đầu dòng, text-align căn lề."}, {"level": "NB", "stem": "Khi cần thụt đầu dòng thứ nhất của đoạn văn, em dùng thuộc tính nào?", "options": ["line-height", "text-align", "font-family", "text-indent"], "answer_index": 3, "explanation": "text-indent đặt khoảng thụt của dòng đầu tiên trong đoạn."}, {"level": "NB", "stem": "Khi cần gạch chân chữ bằng CSS, khai báo nào phù hợp?", "options": ["font-weight: underline;", "text-decoration: underline;", "font-style: underline;", "text-align: underline;"], "answer_index": 1, "explanation": "underline là giá trị của text-decoration, thuộc tính trang trí văn bản."}, {"level": "TH", "stem": "Trong các đơn vị sau, đơn vị nào tham chiếu cỡ chữ của phần tử gốc khi dùng cho font-size?", "options": ["Đơn vị em", "Đơn vị px", "Đơn vị rem", "Đơn vị pt"], "answer_index": 2, "explanation": "rem tính theo cỡ chữ phần tử gốc; em tính theo phần tử cha, px và pt là đơn vị tuyệt đối."}, {"level": "TH", "stem": "Bộ chọn * trong CSS có ý nghĩa cơ bản nào?", "options": ["Chọn tất cả các phần tử.", "Chọn riêng tiêu đề cuối.", "Chọn riêng phần tử gốc.", "Chọn riêng đoạn đầu tiên."], "answer_index": 0, "explanation": "Dấu * là bộ chọn phổ dụng, chọn mọi phần tử trong tài liệu."}, {"level": "TH", "stem": "Với font-family: Arial, sans-serif;, trình duyệt xử lí danh sách phông như thế nào?", "options": ["Ưu tiên sans-serif, chỉ dùng Arial khi có lỗi hiển thị.", "Ghép đồng thời hai phông vào từng kí tự của văn bản.", "Bỏ qua Arial vì danh sách phông có dấu phẩy ngăn cách.", "Ưu tiên Arial, dùng phông sans-serif dự phòng nếu cần."], "answer_index": 3, "explanation": "Trình duyệt thử các phông theo thứ tự liệt kê, phông sau là dự phòng khi phông trước không có."}, {"level": "TH", "stem": "Một đoạn có font-size: 20px; line-height: 1.5;. Giá trị chiều cao dòng tính được là bao nhiêu?", "options": ["20px", "30px", "15px", "25px"], "answer_index": 1, "explanation": "Chiều cao dòng = 20 × 1.5 = 30px."}, {"level": "TH", "stem": "Một phần tử có cha font-size: 18px và bản thân font-size: 2em. Cỡ chữ tính được là bao nhiêu?", "options": ["9px", "20px", "36px", "18px"], "answer_index": 2, "explanation": "em trong font-size tham chiếu phần tử cha: 18 × 2 = 36px."}, {"level": "TH", "stem": "Phần tử gốc có font-size: 16px; một đoạn có font-size: 1.5rem. Cỡ chữ đoạn là bao nhiêu?", "options": ["24px", "32px", "16px", "18px"], "answer_index": 0, "explanation": "rem tham chiếu phần tử gốc: 16 × 1.5 = 24px."}, {"level": "TH", "stem": "Với body {color: blue;} và p không có màu riêng, chữ trong p thông thường có màu gì do kế thừa?", "options": ["Đỏ lấy từ mặc định của HTML.", "Trắng lấy từ mặc định của CSS.", "Xanh lá lấy từ tên thẻ p.", "Xanh dương kế thừa từ body."], "answer_index": 3, "explanation": "color là thuộc tính được kế thừa: p không có màu riêng nên nhận màu của body."}, {"level": "VD", "stem": "Hai quy tắc cùng nguồn và cùng mức ưu tiên là p {color:red;} rồi p {color:blue;}. Không có quy tắc khác, p có màu gì?", "options": ["Tím do hai màu được tự trộn lại.", "Xanh dương theo khai báo viết sau.", "Đen do hai khai báo triệt tiêu nhau.", "Đỏ theo khai báo được viết trước."], "answer_index": 1, "explanation": "Cùng mức ưu tiên thì khai báo viết sau thắng; CSS không trộn màu hay triệt tiêu cả hai."}, {"level": "VD", "stem": "Với p {color:red !important;} rồi p {color:blue;}, không có quy tắc khác, chữ p có màu gì?", "options": ["Xanh dương vì khai báo này viết sau.", "Tím vì hai khai báo được trộn lại.", "Đỏ vì khai báo có !important.", "Đen vì khai báo trở nên vô hiệu."], "answer_index": 2, "explanation": "!important ghi đè khai báo thường dù khai báo thường viết sau."}, {"level": "VD", "stem": "Đoạn p hiện nhận p {font-size:16px; text-align:left; text-indent:0;}. Cần thay bằng một quy tắc để chữ 18px, căn đều, thụt đầu dòng 2em. Mã nào đáp ứng đồng thời?", "options": ["p {font-size:18px; text-align:justify; text-indent:2em;}", "p {font-size:18px; text-align:justify; line-height:2em;}", "p {font-size:18px; text-align:right; text-indent:2em;}", "p {font-size:16px; text-align:justify; text-indent:2em;}"], "answer_index": 0, "explanation": "Cả ba yêu cầu lần lượt ứng với font-size:18px, text-align:justify, text-indent:2em; mỗi phương án còn lại sai một thuộc tính hoặc giá trị."}, {"level": "VD", "stem": "Cho phần tử <p id=\"td\" class=\"muc\">Tin học 12<\/p> và các quy tắc cùng nguồn: #td {color: red;}, .muc {color: blue;}, p {color: green;}. Không có !important hay style trực tiếp, chữ hiển thị có màu gì?", "options": ["Xanh dương vì .class được ưu tiên cao nhất.", "Xanh lá vì quy tắc p được viết ở cuối cùng.", "Đen vì ba quy tắc xung đột tự triệt tiêu.", "Đỏ vì #id ưu tiên hơn .class và tên thẻ."], "answer_index": 3, "explanation": "Thứ tự ưu tiên là #id cao hơn .class, .class cao hơn tên thẻ, nên màu đỏ của #td thắng."}, {"level": "VD", "stem": "Trong cùng stylesheet có p {text-decoration:underline; font-style:italic;}. Không có quy tắc khác. Mã đặt sau nào bỏ gạch chân và vẫn giữ chữ nghiêng?", "options": ["p {text-decoration:underline; font-style:italic;}", "p {text-decoration:none; font-style:italic;}", "p {text-decoration:none; font-style:normal;}", "p {text-decoration:underline; font-style:normal;}"], "answer_index": 1, "explanation": "text-decoration:none bỏ gạch chân; giữ font-style:italic để chữ vẫn nghiêng, normal sẽ bỏ nghiêng."}], "tf": [{"stem": "Quy tắc p {font-family:Arial,sans-serif; font-size:20px; line-height:1.5;} áp dụng cho các đoạn văn, không có CSS khác can thiệp.", "items": [{"level": "NB", "text": "font-family là thuộc tính dùng để đặt chiều cao dòng.", "answer": false, "explanation": "font-family chọn phông chữ; chiều cao dòng do line-height đặt."}, {"level": "TH", "text": "Giá trị chiều cao dòng tính được trong trường hợp này là 30px.", "answer": true, "explanation": "20 × 1.5 = 30px."}, {"level": "TH", "text": "Nếu thiếu Arial, trình duyệt bắt buộc ngừng hiển thị toàn bộ đoạn văn.", "answer": false, "explanation": "Trình duyệt chuyển sang phông dự phòng sans-serif trong danh sách."}, {"level": "VD", "text": "Đổi font-size thành 24px và line-height thành 1.25 sẽ giữ chiều cao dòng 30px như ban đầu.", "answer": true, "explanation": "24 × 1.25 = 30px, bằng chiều cao dòng ban đầu."}]}, {"stem": "Tệp CSS có body {color:blue;} và h1 {color:red;}. Trong body có một h1 và một p; không phần tử nào có style riêng hay quy tắc khác.", "items": [{"level": "NB", "text": "color dùng để đặt màu chữ.", "answer": true, "explanation": "color là thuộc tính màu chữ của phần tử."}, {"level": "TH", "text": "p trong cấu trúc đã cho tự có màu đỏ giống h1 dù không có quy tắc màu riêng.", "answer": false, "explanation": "p kế thừa màu xanh dương từ body; màu đỏ chỉ áp dụng cho h1."}, {"level": "TH", "text": "Thêm p {color:green;} làm p có màu xanh lá, đồng thời buộc h1 đổi từ đỏ sang xanh lá.", "answer": false, "explanation": "Quy tắc mới chỉ chọn p, không tác động tới h1."}, {"level": "VD", "text": "Muốn p có chữ xanh lá mà h1 vẫn đỏ, có thể thêm p {color:green;} và giữ nguyên h1 {color:red;}.", "answer": true, "explanation": "Hai quy tắc chọn hai loại phần tử khác nhau nên không xung đột."}]}, {"stem": "Các quy tắc cùng nguồn, cùng mức ưu tiên áp dụng lần lượt là p {text-align:left; color:red;} rồi p {color:blue;}. Không có quy tắc khác.", "items": [{"level": "NB", "text": "text-indent dùng để đặt cách căn đều các dòng văn bản.", "answer": false, "explanation": "Căn đều dùng text-align:justify; text-indent thụt đầu dòng."}, {"level": "TH", "text": "Quy tắc sau đổi màu thành xanh dương nhưng không loại bỏ text-align:left từ quy tắc trước.", "answer": true, "explanation": "Chỉ thuộc tính color bị ghi đè; text-align không bị nhắc lại nên vẫn giữ left."}, {"level": "TH", "text": "Thêm p {color:green;} vào cuối vẫn làm p có chữ đỏ.", "answer": false, "explanation": "Cùng mức ưu tiên, khai báo cuối cùng thắng nên chữ thành xanh lá."}, {"level": "VD", "text": "Nếu thêm p {text-align:center; color:green;} vào cuối, đoạn căn giữa và chữ xanh lá.", "answer": true, "explanation": "Quy tắc cuối ghi đè cả hai thuộc tính tương ứng của các quy tắc trước."}]}, {"stem": "Trong cùng stylesheet có p {color:red !important;} rồi p {color:blue; font-style:italic;}. Không có quy tắc khác. Nhóm cần đổi chữ sang xanh dương và giữ nghiêng.", "items": [{"level": "NB", "text": "font-style:italic thiết lập chữ nghiêng.", "answer": true, "explanation": "italic là giá trị làm nghiêng chữ của font-style."}, {"level": "TH", "text": "Trước khi sửa, p có chữ xanh dương và nghiêng.", "answer": false, "explanation": "Khai báo đỏ có !important thắng nên chữ đỏ, đồng thời vẫn nghiêng."}, {"level": "TH", "text": "Chỉ thêm p {color:blue;} cuối stylesheet sẽ ghi đè được khai báo đỏ có !important.", "answer": false, "explanation": "Khai báo thường không ghi đè được khai báo có !important dù viết sau."}, {"level": "VD", "text": "Bỏ !important khỏi khai báo đỏ và giữ nguyên quy tắc thứ hai sẽ làm chữ xanh dương, đồng thời vẫn nghiêng.", "answer": true, "explanation": "Khi không còn !important, khai báo blue viết sau thắng; font-style:italic không đổi."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): nhớ đúng thuộc tính định dạng và bộ chọn .class, #id.", "Tầng vững vàng (Câu 9–15, ý c): tính đúng em, rem, line-height và giải thích được kế thừa.", "Tầng nâng cao (Câu 16–20, ý d): xử lí đúng xung đột theo !important, mức ưu tiên và thứ tự viết.", "Lỗi thường gặp cần tự kiểm tra: nhầm em với rem, nhầm text-indent với text-align, tưởng quy tắc viết sau luôn thắng."]}, {"number": 15, "title": "Tạo màu cho chữ và nền", "knowledge": {"NB": "Nhận biết thuộc tính màu chữ, màu nền, viền; dạng mã màu hex #RRGGBB, rgb(R,G,B) với mỗi thành phần 0–255 và ý nghĩa H, S, L trong HSL.", "TH": "Giải thích màu xám trong RGB/HSL, đổi biểu diễn màu; đọc ý nghĩa bộ chọn quan hệ (dấu cách, >, +, ~).", "VD": "Sửa đồng thời mã màu chữ và màu nền; kết hợp bộ chọn quan hệ để tô đúng phạm vi phần tử yêu cầu."}, "example": {"question": "Cho <div><p>A<\/p><section><p>B<\/p><\/section><\/div>. Quy tắc div p {color: red;} và div > p {color: blue;} khác nhau thế nào về đoạn được chọn?", "answer": "div p chọn cả A và B; div > p chỉ chọn A.", "explanation": "Dấu cách chọn mọi p là hậu duệ của div, kể cả p nằm trong section; dấu > chỉ chọn p là con trực tiếp của div, tức đoạn A."}, "quick_ref": [{"item": "color / background-color", "meaning": "Màu chữ / màu nền của phần tử."}, {"item": "border: 1px solid red", "meaning": "Viền rộng 1px, nét liền, màu đỏ."}, {"item": "#RRGGBB", "meaning": "Mã hex: hai kí tự cho mỗi thành phần đỏ, xanh lá, xanh dương."}, {"item": "rgb(R,G,B)", "meaning": "Mỗi thành phần nhận giá trị nguyên từ 0 đến 255."}, {"item": "hsl(H,S,L)", "meaning": "H sắc độ, S độ bão hòa, L độ sáng."}, {"item": "Màu xám", "meaning": "RGB có ba thành phần bằng nhau; HSL có S = 0%."}, {"item": "div p / div > p", "meaning": "p hậu duệ của div / p con trực tiếp của div."}, {"item": "h2 + p / h2 ~ p", "meaning": "p ngay sau h2 / mọi p sau h2, cùng phần tử cha."}], "hint": "Bước 1: Tách yêu cầu màu chữ, màu nền, viền và kiểm tra từng mã màu (hex, rgb, hsl). Bước 2: Vẽ nhanh cây HTML, đánh dấu phần tử cha, con trực tiếp và anh em đứng sau. Bước 3: Đối chiếu bộ chọn quan hệ với đúng phạm vi cần tô, loại phương án tô thừa hoặc tô thiếu.", "mcq": [{"level": "NB", "stem": "Trong CSS, thuộc tính nào trực tiếp thiết lập màu chữ của phần tử?", "options": ["font-family", "color", "background-color", "border-color"], "answer_index": 1, "explanation": "color đặt màu chữ; background-color đặt màu nền, border-color đặt màu viền."}, {"level": "NB", "stem": "Trong CSS, thuộc tính nào trực tiếp thiết lập màu nền của phần tử?", "options": ["color: blue;", "border-color: blue;", "text-indent: 2em;", "background-color: blue;"], "answer_index": 3, "explanation": "background-color đặt màu nền; color đặt màu chữ, border-color đặt màu viền."}, {"level": "NB", "stem": "Mã màu hệ thập lục phân đầy đủ thường có dạng nào?", "options": ["#RRGGBB", "#RGBRGB", "hsl#RGB", "rgb#RRGG"], "answer_index": 0, "explanation": "Mã hex đầy đủ gồm dấu thăng và sáu kí tự: hai kí tự cho mỗi thành phần R, G, B."}, {"level": "NB", "stem": "Với rgb(R,G,B) dùng số nguyên theo phạm vi thông dụng của bài học, mỗi thành phần nhận giá trị nào?", "options": ["Từ 0 đến 100", "Từ 1 đến 360", "Từ 0 đến 255", "Từ 1 đến 256"], "answer_index": 2, "explanation": "Mỗi thành phần RGB nhận giá trị nguyên từ 0 đến 255."}, {"level": "NB", "stem": "Trong hệ màu HSL, chữ H biểu thị đại lượng nào?", "options": ["Độ sáng", "Sắc độ màu", "Độ bão hòa", "Độ trong suốt"], "answer_index": 1, "explanation": "H là hue, sắc độ màu; S là độ bão hòa, L là độ sáng."}, {"level": "NB", "stem": "Trong hệ màu HSL, chữ S biểu thị đại lượng nào?", "options": ["Độ rộng nét", "Sắc độ màu", "Độ sáng", "Độ bão hòa"], "answer_index": 3, "explanation": "S là saturation, độ bão hòa của màu."}, {"level": "NB", "stem": "Khi cần thiết lập viền nét liền rộng 1px màu đỏ cho phần tử, khai báo nào phù hợp?", "options": ["border:1px solid red;", "border:1px dotted red;", "border:1px solid blue;", "border:2px dashed blue;"], "answer_index": 0, "explanation": "solid là nét liền, kèm độ rộng 1px và màu red; dotted/dashed là nét chấm/gạch."}, {"level": "NB", "stem": "Trong hệ màu HSL, chữ L biểu thị đại lượng nào?", "options": ["Sắc độ màu", "Độ bão hòa", "Độ sáng", "Độ trong suốt"], "answer_index": 2, "explanation": "L là lightness, độ sáng của màu."}, {"level": "TH", "stem": "Bộ mã hex nào lần lượt biểu diễn đúng ba màu đỏ, đen, trắng?", "options": ["#000000, #FFFFFF, #FF0000", "#FF0000, #000000, #FFFFFF", "#FFFFFF, #FF0000, #000000", "#FF0000, #FFFFFF, #000000"], "answer_index": 1, "explanation": "Đỏ là #FF0000 (chỉ thành phần đỏ tối đa), đen #000000, trắng #FFFFFF."}, {"level": "TH", "stem": "Bộ ba RGB nào sau đây biểu diễn một màu xám trung gian?", "options": ["rgb(0, 0, 128)", "rgb(128, 0, 0)", "rgb(0, 128, 0)", "rgb(128,128,128)"], "answer_index": 3, "explanation": "Màu xám có ba thành phần bằng nhau; các bộ còn lại chỉ có một thành phần khác 0 nên là màu thuần."}, {"level": "TH", "stem": "Khi độ bão hòa HSL bằng 0%, giữ độ sáng 50%, việc đổi H từ 0 sang 240 làm gì?", "options": ["Vẫn biểu diễn cùng một màu xám.", "Đổi màu đen thành màu trắng.", "Đổi màu vàng thành màu tím.", "Đổi màu đỏ thành xanh dương."], "answer_index": 0, "explanation": "Khi S = 0% màu không còn sắc độ nên H thay đổi không làm đổi màu xám."}, {"level": "TH", "stem": "Bộ chọn div p có ý nghĩa nào?", "options": ["Chỉ chọn p ngay sau div, cùng cha.", "Chỉ chọn các p là con trực tiếp của div.", "Chọn các p là hậu duệ của div.", "Chọn các div là hậu duệ của p."], "answer_index": 2, "explanation": "Dấu cách là quan hệ hậu duệ: chọn mọi p nằm trong div ở bất kì cấp nào."}, {"level": "TH", "stem": "Bộ chọn div > p có ý nghĩa nào?", "options": ["Chọn mọi p là hậu duệ của div.", "Chọn các p là con trực tiếp của div.", "Chọn các p đứng trước div, cùng cha.", "Chọn các div là con trực tiếp của p."], "answer_index": 1, "explanation": "Dấu > chỉ chọn phần tử con trực tiếp, không chọn cháu ở cấp sâu hơn."}, {"level": "TH", "stem": "Bộ chọn h2 + p có ý nghĩa nào?", "options": ["Chọn mọi p nằm bên trong h2.", "Chọn mọi p đứng trước h2, cùng cha.", "Chọn p là phần tử cha trực tiếp của h2.", "Chọn p ngay sau h2 và cùng cha."], "answer_index": 3, "explanation": "Dấu + chọn phần tử anh em đứng ngay sau, cùng phần tử cha."}, {"level": "TH", "stem": "Bộ chọn h2 ~ p có ý nghĩa nào?", "options": ["Chọn các p đứng sau h2, cùng cha.", "Chọn mọi p nằm trong phần tử h2.", "Chọn mọi h2 nằm trong phần tử p.", "Chọn các p đứng trước h2, cùng cha."], "answer_index": 0, "explanation": "Dấu ~ chọn mọi phần tử anh em phù hợp đứng sau, cùng phần tử cha."}, {"level": "VD", "stem": "Cho <div><p>A<\/p><section><p>B<\/p><\/section><\/div>. Bộ chọn div > p chọn đoạn nào?", "options": ["Cả đoạn A và đoạn B.", "Không chọn đoạn nào.", "Chỉ chọn đoạn A.", "Chỉ chọn đoạn B."], "answer_index": 2, "explanation": "A là con trực tiếp của div; B là con của section nên chỉ là hậu duệ, không phải con trực tiếp."}, {"level": "VD", "stem": "Cho <div><h2>T<\/h2><p>A<\/p><p>B<\/p><\/div>. Bộ chọn h2 ~ p chọn đoạn nào?", "options": ["Chỉ chọn đoạn A.", "Cả đoạn A và đoạn B.", "Chỉ chọn đoạn B.", "Không chọn đoạn nào."], "answer_index": 1, "explanation": "Cả A và B đều là anh em đứng sau h2, cùng cha div; dấu ~ không yêu cầu đứng ngay sau."}, {"level": "VD", "stem": "Trong cùng stylesheet có h1 {color:blue; background-color:white;}. Không có quy tắc khác. Cần đảo thành chữ trắng trên nền xanh dương mà không thêm viền. Quy tắc thay thế nào đúng?", "options": ["h1 {border-color:blue; color:white;}", "h1 {color:blue; background-color:white;}", "h1 {border-color:white; color:blue;}", "h1 {color:white; background-color:blue;}"], "answer_index": 3, "explanation": "Đảo hai giá trị: color thành white, background-color thành blue; border-color chỉ đổi màu viền."}, {"level": "VD", "stem": "AI tạo h1 {color:rgb(#FF0000); background-color:#FFFFFF;}. Cần sửa chữ sang đỏ bằng hex và nền sang xanh dương, không đổi bộ chọn. Quy tắc nào đáp ứng cả hai?", "options": ["h1 {color:#FF0000; background-color:#0000FF;}", "h1 {color:rgb(#FF0000); background-color:#0000FF;}", "h1 {color:#0000FF; background-color:#FF0000;}", "h1 {color:#FF0000; background-color:#FFFFFF;}"], "answer_index": 0, "explanation": "Mã hex viết trực tiếp sau dấu hai chấm, không đặt trong rgb(); nền xanh dương là #0000FF."}, {"level": "VD", "stem": "Cho <div><h2>T<\/h2><p>A<\/p><span>X<\/span><p>B<\/p><\/div>. Cần tô chữ đỏ cho cả A và B, không tô X, bằng bộ chọn quan hệ với h2. Quy tắc nào đúng?", "options": ["h2 + p {color:red; background-color:white;}", "h2 > p {color:red; background-color:white;}", "h2 ~ p {color:red; background-color:white;}", "h2 p {color:red; background-color:white;}"], "answer_index": 2, "explanation": "Dấu ~ chọn mọi p anh em đứng sau h2 nên gồm cả A và B, không chọn span X; dấu + chỉ chọn A."}], "tf": [{"stem": "Một trang có p {color:rgb(255,0,0); background-color:#FFFFFF;}. Nhóm muốn kiểm tra màu chữ và nền, rồi chuyển chữ thành xanh dương.", "items": [{"level": "NB", "text": "background-color là thuộc tính đặt màu chữ.", "answer": false, "explanation": "background-color đặt màu nền; màu chữ do color đặt."}, {"level": "TH", "text": "Đoạn p hiện có chữ trắng trên nền đỏ.", "answer": false, "explanation": "Chữ đang đỏ rgb(255,0,0), nền trắng #FFFFFF, ngược với nhận định."}, {"level": "TH", "text": "rgb(255,0,0) và #FF0000 cùng biểu diễn màu đỏ.", "answer": true, "explanation": "255 thập phân bằng FF thập lục phân ở thành phần đỏ, hai thành phần còn lại bằng 0."}, {"level": "VD", "text": "Đổi color thành #0000FF và giữ background-color:#FFFFFF sẽ tạo chữ xanh dương trên nền trắng.", "answer": true, "explanation": "Chỉ đổi màu chữ sang xanh dương, màu nền trắng được giữ nguyên."}]}, {"stem": "Nhóm so sánh rgb(128,128,128), rgb(200,200,200) và hsl(240,0%,50%) để chọn một màu xám cho phần giới thiệu.", "items": [{"level": "NB", "text": "Trong dạng RGB số nguyên thuộc phạm vi bài học, mỗi thành phần thông thường có giá trị từ 0 đến 255.", "answer": true, "explanation": "Đó là phạm vi giá trị của mỗi thành phần R, G, B."}, {"level": "TH", "text": "rgb(128,128,128) và rgb(200,200,200) đều là màu xám vì mỗi màu có ba thành phần bằng nhau.", "answer": true, "explanation": "Ba thành phần bằng nhau cho màu xám; giá trị lớn hơn cho xám sáng hơn."}, {"level": "TH", "text": "Thay H=240 bằng H=0 trong hsl(240,0%,50%) sẽ đổi màu xám thành màu đỏ.", "answer": false, "explanation": "Khi S = 0% không còn sắc độ nên đổi H vẫn giữ nguyên màu xám."}, {"level": "VD", "text": "Đổi rgb(128,128,128) thành rgb(128,0,0) vẫn giữ được màu xám cho phần giới thiệu.", "answer": false, "explanation": "rgb(128,0,0) chỉ còn thành phần đỏ nên là màu đỏ sẫm, không còn là xám."}]}, {"stem": "Cho <div><p>A<\/p><section><p>B<\/p><\/section><\/div>. Quy tắc duy nhất là div > p {color:red;}. Các phần tử còn lại có màu đen theo giả thiết.", "items": [{"level": "NB", "text": "Dấu > chọn mọi phần tử hậu duệ, kể cả các cháu ở nhiều cấp.", "answer": false, "explanation": "Dấu > chỉ chọn con trực tiếp; chọn mọi hậu duệ dùng dấu cách."}, {"level": "TH", "text": "Quy tắc div > p hiện tại chỉ đặt màu đỏ cho p chứa A.", "answer": true, "explanation": "A là con trực tiếp của div, B nằm trong section."}, {"level": "TH", "text": "Thay bộ chọn bằng div + p sẽ chọn p chứa B trong cấu trúc đã cho.", "answer": false, "explanation": "div + p chọn p anh em đứng ngay sau div, trong cấu trúc này không có p như vậy."}, {"level": "VD", "text": "Muốn A đỏ và B xanh dương, có thể giữ div > p {color:red;} và thêm section > p {color:blue;}.", "answer": true, "explanation": "B là con trực tiếp của section nên quy tắc thêm vào tô đúng B mà không đổi màu A."}]}, {"stem": "Cho <div><h2>T<\/h2><p>A<\/p><span>X<\/span><p>B<\/p><\/div>. Nhóm cần tô đỏ cả A và B nhưng không tô X, bằng một quy tắc có bộ chọn quan hệ với h2.", "items": [{"level": "NB", "text": "Dấu ~ chọn phần tử anh em phù hợp đứng sau, có cùng phần tử cha.", "answer": true, "explanation": "Đó là ý nghĩa của bộ chọn anh em tổng quát ~."}, {"level": "TH", "text": "Vì có span xen giữa nên p chứa B không còn cùng cha với h2.", "answer": false, "explanation": "B và h2 vẫn cùng là con trực tiếp của div; span xen giữa không đổi quan hệ cha con."}, {"level": "TH", "text": "Quy tắc h2 + p {color:red;} cũng tô đỏ cả A và B.", "answer": false, "explanation": "Dấu + chỉ chọn p đứng ngay sau h2, tức đoạn A."}, {"level": "VD", "text": "Quy tắc h2 ~ p {color:red;} đáp ứng yêu cầu tô A và B mà không tô X.", "answer": true, "explanation": "Cả A, B đều là p anh em đứng sau h2; X là span nên không được chọn."}]}], "self_check": ["Tầng nền tảng (Câu 1–8, ý a–b): phân biệt color, background-color, border và nhớ dạng mã hex, rgb, hsl.", "Tầng vững vàng (Câu 9–15, ý c): giải thích được màu xám và ý nghĩa bốn bộ chọn quan hệ.", "Tầng nâng cao (Câu 16–20, ý d): chọn đúng phạm vi phần tử trên cây HTML và sửa đồng thời màu chữ, màu nền.", "Lỗi thường gặp cần tự kiểm tra: nhầm dấu cách với dấu >, nhầm dấu + với dấu ~, viết mã hex bên trong rgb()."]}], "challenges": [{"title": "Thử thách mở cụm Bài 7–9", "context": "Nhóm xây trang giới thiệu câu lạc bộ Tin học của lớp gồm: tên thẻ trình duyệt “CLB Tin học”, tiêu đề chính, một đoạn giới thiệu có cụm từ được nhấn mạnh, danh sách hoạt động (một mục có danh sách con) và bảng lịch sinh hoạt có ô ghép. Trang chỉ dùng kiến thức Bài 7–9, chưa dùng liên kết, đa phương tiện hay CSS ngoài.", "levels": {"basic": "Cho sẵn khung trang có các lỗi đã gạch chân: title và h1 đổi chỗ cho nhau, một đoạn p đóng thẻ sai thứ tự, danh sách con đặt ngoài li, ô ghép dùng colspan thay vì rowspan. Học sinh sửa các lỗi đã chỉ ra, lưu tệp và mở bằng trình duyệt để kiểm chứng.", "intermediate": "Cho sẵn đoạn mã trang hoàn chỉnh nhưng không chỉ vị trí lỗi; trong mã có 4 lỗi thuộc cấu trúc tài liệu, lồng thẻ, danh sách lồng và lưới bảng ghép ô. Học sinh tự tìm, sửa, giải thích ngắn từng lỗi và kiểm chứng bằng cách lưu rồi tải lại trang.", "advanced": "Học sinh tự viết trang từ yêu cầu trong phần bối cảnh, sau đó nhận một đoạn mã do AI đề xuất cho cùng yêu cầu: kiểm chứng mã AI theo từng yêu cầu (cấu trúc, vị trí nội dung, danh sách lồng, lưới bảng), chỉ ra chỗ sai, sửa lại và giải thích vì sao bản sửa đúng. Không dùng mã AI khi chưa kiểm chứng."}, "rubric": ["Cấu trúc tài liệu đúng: doctype, html, head chứa title và meta charset, body chứa nội dung chính (2 điểm).", "Phân biệt đúng title (tên thẻ trình duyệt) với h1 (tiêu đề trong trang) và lồng thẻ đúng thứ tự (2 điểm).", "Định dạng văn bản đúng ngữ nghĩa: đoạn p, nhấn mạnh em/strong, ngắt dòng hoặc phân cách chủ đề hợp lí (2 điểm).", "Danh sách đúng loại, danh sách con nằm trong li của mục cha, đếm đúng mục trực tiếp (2 điểm).", "Bảng có caption, th/td đúng vai trò, ghép ô đúng colspan/rowspan và lưới không thừa/thiếu ô (2 điểm)."]}, {"title": "Thử thách mở cụm Bài 10–12", "context": "Nhóm xây dựng trang giới thiệu câu lạc bộ Tin học gồm: liên kết tới trang hoạt động và một mục trong trang, ảnh/video minh họa, khung nhúng trang lịch sinh hoạt và biểu mẫu đăng kí tham gia. Cấu trúc site: index.html và clb.html ở thư mục gốc; pages/dangki.html là trang chứa biểu mẫu; images/ chứa logo.png và bia.jpg; media/ chứa gioithieu.mp4; đích xử lí biểu mẫu là api/luu.php ở gốc site.", "levels": {"basic": "Cơ bản: Cho sẵn đoạn mã trang pages/dangki.html có các lỗi đã gạch chân (href/src bị đổi chỗ, thiếu ../ trong đường dẫn ảnh, radio khác name, label for không khớp id). Học sinh sửa các lỗi đã chỉ ra để: nháy logo về index.html, hiện ảnh logo rộng 200 giữ tỉ lệ, chọn được đúng một khối và nháy nhãn Họ tên chọn được ô nhập.", "intermediate": "Khá: Cho sẵn khung trang chưa hoàn thiện, học sinh tự tìm và sửa mọi lỗi, đồng thời bổ sung: video media/gioithieu.mp4 có controls và poster images/bia.jpg, iframe nhúng clb.html rộng 600 cao 400, biểu mẫu gửi tới api/luu.php gồm họ tên (khóa hoten), chọn một khối (khóa khoi), chọn nhiều sở thích và ô nhận xét nhiều dòng.", "advanced": "Giỏi: Học sinh tự viết toàn bộ trang pages/dangki.html đáp ứng mọi yêu cầu ở mức Khá, thêm liên kết tới mục có id=\"lich\" trong clb.html và nhóm fieldset/legend cho phần sở thích. Sau đó kiểm chứng mã AI đề xuất: AI viết <a src=\"../index.html\"><img href=\"../images/logo.png\" alt=\"Logo\"><\/a> và ba radio cùng id=\"khoi\" khác name; học sinh chỉ ra từng lỗi, sửa lại và giải thích vì sao bản sửa đúng."}, "rubric": ["Liên kết: href chỉ đúng đích, đường dẫn tương đối tính đúng từ pages/ (có ../ khi lên gốc), liên kết #id khớp id của mục đích (2 điểm).", "Đa phương tiện: img/video/iframe dùng đúng src, alt có ý nghĩa, controls/poster đúng yêu cầu, ảnh giữ tỉ lệ khi đổi kích thước (3 điểm).", "Biểu mẫu: label for khớp id, name là khóa gửi đúng yêu cầu, radio cùng name khác value/id, checkbox cho chọn nhiều, action trỏ đúng api/luu.php (3 điểm).", "Kiểm chứng và giải thích: chỉ ra được lỗi trong mã AI (đổi chỗ href/src, trùng id, radio khác name) và giải thích bản sửa (2 điểm; mức Cơ bản/Khá tính theo mức độ tự sửa lỗi tương ứng)."]}, {"title": "Thử thách mở cụm Bài 13–15", "context": "Trang giới thiệu câu lạc bộ gồm index.html ở thư mục gốc, thư mục css chứa main.css và cấu trúc chính: <div class=\"hop\"><h2>Hoạt động<\/h2><p>Đoạn giới thiệu<\/p><span>Ghi chú<\/span><p>Đoạn lịch sinh hoạt<\/p><section><p>Đoạn trong mục con<\/p><\/section><\/div>. Yêu cầu chung: dùng CSS ngoài; tiêu đề h2 chữ trắng trên nền xanh dương; các đoạn p anh em đứng sau h2 trong div.hop có chữ đỏ; đoạn p trong section có chữ xanh lá; đoạn giới thiệu căn đều, thụt đầu dòng 2em, chiều cao dòng 1.5 với cỡ chữ 18px.", "levels": {"basic": "Cơ bản: Dùng đoạn mã cho sẵn có các chỗ đã gạch chân/gợi ý (đường dẫn link, tên thuộc tính, bộ chọn). Điền đúng href=\"css/main.css\", color, background-color và bộ chọn h2 ~ p để trang hiển thị đúng yêu cầu.", "intermediate": "Khá: Tự tìm và sửa các lỗi trong main.css cho sẵn, gồm: link dùng src thay href, khai báo viết color=red, quy tắc p {color:blue;} viết sau ghi đè màu đỏ yêu cầu, và bộ chọn div > p tô thừa đoạn trong section. Giải thích ngắn mỗi lỗi đã sửa.", "advanced": "Giỏi: Tự viết toàn bộ main.css đáp ứng yêu cầu chung, đồng thời kiểm chứng mã AI đề xuất sau: .hop p {color:red;} h2 + p {color:red;} p {color:blue !important;} — chỉ ra vì sao mã AI chưa đúng (tô cả đoạn trong section, chỉ chọn đoạn ngay sau h2, !important ghi đè màu yêu cầu), sửa lại và giải thích thứ tự ưu tiên đã dùng."}, "rubric": ["Liên kết đúng tệp CSS ngoài: link rel=\"stylesheet\", href đúng đường dẫn tương đối (2 điểm).", "Cú pháp quy tắc và khai báo đúng: bộ chọn, dấu hai chấm, dấu chấm phẩy, mã màu hợp lệ (2 điểm).", "Bộ chọn đúng phạm vi: phân biệt dấu cách, >, +, ~ để không tô thừa hoặc tô thiếu đoạn văn (3 điểm).", "Xử lí xung đột đúng: xét !important, ưu tiên #id/.class/tên thẻ và thứ tự viết (2 điểm).", "Giải thích được lựa chọn và lỗi của mã AI, không sao chép nguyên văn khi chưa kiểm chứng (1 điểm)."]}]};
+
+      /* ================= helpers ================= */
+      const $ = (id) => document.getElementById(id);
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      /* Escape text but wrap HTML-tag-like fragments in <code> so code reads as code, never as markup. */
+      function fmt(s) {
+        const parts = String(s == null ? "" : s).split(/(<[^>]*>)/g);
+        return parts.map((p) => {
+          if (/^<[^>]*>$/.test(p) && p.length > 1) return '<code class="tk">' + esc(p) + "</code>";
+          return esc(p);
+        }).join("");
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      const LEVELS = {
+        NB: { name: "Nhận biết", tier: "Nền tảng", cls: "nb" },
+        TH: { name: "Thông hiểu", tier: "Vững vàng", cls: "th" },
+        VD: { name: "Vận dụng", tier: "Nâng cao", cls: "vd" }
+      };
+      const MODES = [
+        { key: "NB", label: "Nền tảng · Câu 1–8", badge: "nb" },
+        { key: "TH", label: "Vững vàng · Câu 9–15", badge: "th" },
+        { key: "VD", label: "Nâng cao · Câu 16–20", badge: "vd" },
+        { key: "ALL", label: "Toàn bài · 20 câu", badge: "tf" },
+        { key: "TF", label: "Đúng / Sai · 4 câu", badge: "tf" }
+      ];
+      function lessonByNum(n) { return DATA.lessons.find((l) => l.number === n); }
+
+      /* ================= progress storage ================= */
+      const LS_KEY = "on-tap-tin12-bai7-15-v1";
+      let store = { best: {} };
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) { const p = JSON.parse(raw); if (p && p.best) store = p; }
+      } catch (e) { /* storage unavailable: progress simply will not persist */ }
+      function saveStore() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {} }
+      function bestOf(num, mode) {
+        const l = store.best[String(num)];
+        return l ? l[mode] || null : null;
+      }
+      function recordBest(num, mode, correct, total) {
+        const k = String(num);
+        if (!store.best[k]) store.best[k] = {};
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        const cur = store.best[k][mode];
+        if (!cur || pct > cur.pct) store.best[k][mode] = { correct: correct, total: total, pct: pct };
+        saveStore();
+      }
+      function totalUnits() { return DATA.lessons.length * MODES.length; }
+      function doneUnits() {
+        let c = 0;
+        DATA.lessons.forEach((l) => MODES.forEach((m) => { if (bestOf(l.number, m.key)) c++; }));
+        return c;
+      }
+
+      /* ================= view switching ================= */
+      function show(view) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        $("view-" + view).classList.add("active");
+        window.scrollTo({ top: 0 });
+      }
+
+      /* ================= home ================= */
+      function renderHome() {
+        const done = doneUnits(), total = totalUnits();
+        $("overall-text").textContent = "Tiến độ của em trên máy này: đã hoàn thành " + done + "/" + total + " phần ôn (mỗi bài gồm 5 phần: Nền tảng, Vững vàng, Nâng cao, Toàn bài, Đúng/Sai).";
+        $("overall-bar").style.width = (total ? Math.round((done / total) * 100) : 0) + "%";
+        const list = $("lesson-list");
+        list.innerHTML = "";
+        DATA.lessons.forEach((l) => {
+          const card = document.createElement("div");
+          card.className = "lesson-card";
+          let chips = "";
+          MODES.forEach((m) => {
+            const b = bestOf(l.number, m.key);
+            const short = { NB: "Nền tảng", TH: "Vững vàng", VD: "Nâng cao", ALL: "Toàn bài", TF: "Đúng/Sai" }[m.key];
+            chips += '<span class="chip' + (b ? " done" : "") + '">' + short + (b ? ": " + b.pct + "%" : ": chưa làm") + "</span>";
+          });
+          card.innerHTML =
+            '<div class="lesson-head"><div class="lesson-num">' + l.number + '</div>' +
+            '<div><h3>Bài ' + l.number + ": " + esc(l.title) + '</h3>' +
+            '<p class="soft small" style="margin:0">20 câu trắc nghiệm + 4 câu Đúng/Sai</p></div></div>' +
+            '<div class="chips">' + chips + "</div>" +
+            '<div class="mode-grid">' +
+            '<button class="btn ghost" data-act="study" data-num="' + l.number + '">Tài liệu ôn tập</button>' +
+            MODES.map((m) => '<button class="btn" data-act="start" data-mode="' + m.key + '" data-num="' + l.number + '">' + m.label + "</button>").join("") +
+            "</div>";
+          list.appendChild(card);
+        });
+        list.querySelectorAll("button[data-act]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const num = Number(b.getAttribute("data-num"));
+            if (b.getAttribute("data-act") === "study") openLesson(num);
+            else startRound(num, b.getAttribute("data-mode"));
+          });
+        });
+      }
+
+      /* ================= study material ================= */
+      function splitSteps(hint) {
+        const t = String(hint || "");
+        if (!/Bước\s*1/.test(t)) return null;
+        return t.split(/(?=Bước\s*\d+\s*:)/).map((s) => s.trim()).filter(Boolean);
+      }
+      function studyHTML(l) {
+        const k = l.knowledge || {};
+        let h = "";
+        h += '<div class="card"><h2>Kiến thức cần ôn</h2>';
+        ["NB", "TH", "VD"].forEach((lv) => {
+          if (k[lv]) h += '<div class="know-row"><span class="badge ' + LEVELS[lv].cls + '">' + LEVELS[lv].tier + " · " + LEVELS[lv].name + '</span><p>' + fmt(k[lv]) + "</p></div>";
+        });
+        h += "</div>";
+        if (l.example) {
+          h += '<div class="card"><h2>Ví dụ mẫu có lời giải</h2>' +
+            '<p class="stem" style="margin-bottom:8px">' + fmt(l.example.question) + "</p>" +
+            '<button class="btn ghost small-btn" data-reveal>Xem đáp án và lời giải</button>' +
+            '<div class="answer-box hidden" data-answer><p style="margin:0 0 6px"><strong>Đáp án:</strong> ' + fmt(l.example.answer) + "</p>" +
+            '<p style="margin:0"><strong>Giải thích:</strong> ' + fmt(l.example.explanation) + "</p></div></div>";
+        }
+        if (l.quick_ref && l.quick_ref.length) {
+          h += '<div class="card"><h2>Bảng tra cứu nhanh</h2><table class="ref"><tbody>';
+          l.quick_ref.forEach((r) => {
+            h += "<tr><td>" + fmt(r.item) + "</td><td>" + fmt(r.meaning) + "</td></tr>";
+          });
+          h += "</tbody></table></div>";
+        }
+        if (l.hint) {
+          const steps = splitSteps(l.hint);
+          h += '<div class="card"><h2>Gợi ý bậc thang cho câu khó</h2>';
+          if (steps) {
+            h += '<ol class="steps">' + steps.map((s) => "<li>" + fmt(s.replace(/^Bước\s*\d+\s*:\s*/, "")) + "</li>").join("") + "</ol>";
+          } else {
+            h += "<p>" + fmt(l.hint) + "</p>";
+          }
+          h += "</div>";
+        }
+        if (l.self_check && l.self_check.length) {
+          h += '<div class="card"><h2>Tự đánh giá sau khi ôn</h2><ul class="check-list">' +
+            l.self_check.map((s) => '<li><span class="check-box" aria-hidden="true"></span><span>' + fmt(s) + "</span></li>").join("") +
+            "</ul></div>";
+        }
+        return h;
+      }
+      function wireReveal(root) {
+        root.querySelectorAll("[data-reveal]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const box = b.parentElement.querySelector("[data-answer]");
+            if (box) box.classList.remove("hidden");
+            b.classList.add("hidden");
+          });
+        });
+      }
+      let currentLesson = null;
+      function openLesson(num) {
+        const l = lessonByNum(num);
+        if (!l) return;
+        currentLesson = l;
+        $("lesson-tag").textContent = "Bài " + l.number;
+        $("lesson-title").textContent = "Bài " + l.number + ": " + l.title;
+        $("lesson-body").innerHTML = studyHTML(l);
+        wireReveal($("lesson-body"));
+        const mg = $("lesson-modes");
+        mg.innerHTML = "";
+        MODES.forEach((m) => {
+          const b = document.createElement("button");
+          b.className = "btn";
+          b.textContent = m.label;
+          b.addEventListener("click", () => startRound(l.number, m.key));
+          mg.appendChild(b);
+        });
+        show("lesson");
+      }
+
+      /* ================= quiz engine ================= */
+      let round = null; // { num, mode, label, saveMode, items:[], idx }
+      function buildItems(l, mode) {
+        const items = [];
+        if (mode === "TF") {
+          l.tf.forEach((q, qi) => {
+            items.push({
+              kind: "tf", qIndex: qi, stem: q.stem,
+              parts: q.items.map((it) => ({ level: it.level, text: it.text, answer: it.answer, explanation: it.explanation })),
+              picks: [null, null, null, null], graded: false
+            });
+          });
+          return items;
+        }
+        let idxs;
+        if (mode === "NB") idxs = l.mcq.map((q, i) => i).filter((i) => l.mcq[i].level === "NB");
+        else if (mode === "TH") idxs = l.mcq.map((q, i) => i).filter((i) => l.mcq[i].level === "TH");
+        else if (mode === "VD") idxs = l.mcq.map((q, i) => i).filter((i) => l.mcq[i].level === "VD");
+        else idxs = l.mcq.map((q, i) => i);
+        idxs.forEach((i) => {
+          const q = l.mcq[i];
+          const order = shuffle(q.options.map((_, oi) => oi));
+          items.push({
+            kind: "mcq", qIndex: i, level: q.level, stem: q.stem, explanation: q.explanation,
+            options: order.map((oi) => ({ text: q.options[oi], orig: oi })),
+            answerOrig: q.answer_index, picked: -1, state: "open"
+          });
+        });
+        return items;
+      }
+      function startRound(num, mode, customItems, customLabel) {
+        const l = lessonByNum(num);
+        if (!l) return;
+        currentLesson = l;
+        const m = MODES.find((x) => x.key === mode);
+        round = {
+          num: num,
+          mode: mode,
+          saveMode: customItems ? null : mode,
+          label: customLabel || (m ? m.label : mode),
+          items: customItems || buildItems(l, mode),
+          idx: 0
+        };
+        $("quiz-lesson").textContent = "Bài " + l.number + ": " + l.title;
+        const mb = $("quiz-mode");
+        mb.textContent = round.label;
+        mb.className = "badge " + (m ? m.badge : "tf");
+        show("quiz");
+        renderQuestion();
+      }
+      function itemAnswered(it) {
+        return it.kind === "mcq" ? it.state !== "open" : it.graded;
+      }
+      function itemFullyCorrect(it) {
+        if (it.kind === "mcq") return it.state === "correct";
+        return it.parts.every((p, i) => it.picks[i] === p.answer);
+      }
+      function renderQuestion() {
+        const it = round.items[round.idx];
+        const total = round.items.length;
+        const answered = round.items.filter(itemAnswered).length;
+        $("quiz-count").textContent = "Câu " + (round.idx + 1) + "/" + total;
+        $("quiz-answered").textContent = "Đã trả lời " + answered + "/" + total + " câu";
+        $("quiz-bar").style.width = Math.round((answered / total) * 100) + "%";
+        const card = $("quiz-card");
+        if (it.kind === "mcq") renderMCQ(card, it);
+        else renderTF(card, it);
+        /* dots */
+        const dots = $("quiz-dots");
+        dots.innerHTML = "";
+        round.items.forEach((x, i) => {
+          const d = document.createElement("button");
+          d.className = "dot" + (i === round.idx ? " cur" : "") + (itemAnswered(x) ? (itemFullyCorrect(x) ? " ok" : " bad") : "");
+          d.textContent = String(i + 1);
+          d.setAttribute("aria-label", "Tới câu " + (i + 1));
+          d.addEventListener("click", () => { round.idx = i; renderQuestion(); });
+          dots.appendChild(d);
+        });
+        $("btn-prev").disabled = round.idx === 0;
+        $("btn-next").textContent = round.idx === total - 1 ? "Câu cuối" : "Câu tiếp →";
+        const allDone = answered === total;
+        $("btn-finish").classList.toggle("hidden", !allDone);
+        $("quiz-finish-note").textContent = allDone
+          ? "Em đã trả lời hết các câu. Bấm nút bên dưới để xem điểm theo từng tầng."
+          : "Trả lời hết " + total + " câu để xem kết quả. Em có thể bấm vào số câu để quay lại câu chưa làm.";
+      }
+      function renderMCQ(card, it) {
+        const letters = ["A", "B", "C", "D"];
+        let h = '<p class="stem">' + fmt(it.stem) + "</p>";
+        h += '<span class="badge ' + LEVELS[it.level].cls + '" style="margin-bottom:12px">' + LEVELS[it.level].tier + " · " + LEVELS[it.level].name + "</span>";
+        it.options.forEach((op, pos) => {
+          let cls = "opt";
+          if (it.state !== "open") {
+            if (op.orig === it.answerOrig) cls += " correct";
+            else if (pos === it.picked) cls += " wrong";
+          } else if (pos === it.picked) cls += " picked";
+          const codey = /[<>{}]/.test(op.text) ? " mono" : "";
+          h += '<button class="' + cls + '"' + (it.state !== "open" ? " disabled" : "") + ' data-pos="' + pos + '">' +
+            '<span class="letter">' + letters[pos] + '</span><span class="' + codey.trim() + '">' + fmt(op.text) + "</span></button>";
+        });
+        if (it.state !== "open") {
+          const ok = it.state === "correct";
+          h += '<div class="feedback show ' + (ok ? "ok" : "bad") + '"><strong>' + (ok ? "Đúng rồi!" : "Chưa đúng.") + "</strong>" +
+            (ok ? "" : " Đáp án đúng là phương án được tô xanh ở trên.") +
+            '<p><strong>Giải thích:</strong> ' + fmt(it.explanation) + "</p></div>";
+        }
+        card.innerHTML = h;
+        card.querySelectorAll(".opt").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (it.state !== "open") return;
+            const pos = Number(b.getAttribute("data-pos"));
+            it.picked = pos;
+            it.state = it.options[pos].orig === it.answerOrig ? "correct" : "wrong";
+            renderQuestion();
+          });
+        });
+      }
+      function renderTF(card, it) {
+        const names = ["a", "b", "c", "d"];
+        let h = '<p class="stem">' + fmt(it.stem) + "</p>";
+        h += '<p class="soft small">Chọn Đúng hoặc Sai cho từng ý, sau đó bấm “Chấm câu này”.</p>';
+        it.parts.forEach((p, i) => {
+          const picked = it.picks[i];
+          let dCls = "tf-btn", sCls = "tf-btn";
+          if (it.graded) {
+            if (p.answer === true) dCls += picked === true ? " right" : " right";
+            if (p.answer === false) sCls += " right";
+            if (picked !== null && picked !== p.answer) { if (picked === true) dCls += " miss"; else sCls += " miss"; }
+          } else {
+            if (picked === true) dCls += " sel";
+            if (picked === false) sCls += " sel";
+          }
+          h += '<div class="tf-item"><p class="tf-text"><strong>' + names[i] + ")</strong> " + fmt(p.text) +
+            ' <span class="badge ' + LEVELS[p.level].cls + '">' + LEVELS[p.level].name + "</span></p>" +
+            '<div class="tf-btns">' +
+            '<button class="' + dCls + '" data-part="' + i + '" data-val="1"' + (it.graded ? " disabled" : "") + ">Đúng</button>" +
+            '<button class="' + sCls + '" data-part="' + i + '" data-val="0"' + (it.graded ? " disabled" : "") + ">Sai</button>" +
+            "</div>";
+          if (it.graded) {
+            const okItem = picked === p.answer;
+            h += '<div class="tf-expl show"><strong>' + (okItem ? "Ý này em chọn đúng." : "Ý này em chọn chưa đúng — đáp án là " + (p.answer ? "Đúng" : "Sai") + ".") + "</strong><br>" + fmt(p.explanation) + "</div>";
+          }
+          h += "</div>";
+        });
+        if (!it.graded) {
+          const ready = it.picks.every((x) => x !== null);
+          h += '<button class="btn" id="tf-grade" style="width:100%;margin-top:14px"' + (ready ? "" : " disabled") + ">Chấm câu này</button>";
+        } else {
+          const nOk = it.parts.filter((p, i) => it.picks[i] === p.answer).length;
+          h += '<div class="feedback show ' + (nOk === 4 ? "ok" : "bad") + '" style="margin-top:14px"><strong>Em đúng ' + nOk + '/4 ý của câu này.</strong></div>';
+        }
+        card.innerHTML = h;
+        card.querySelectorAll(".tf-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (it.graded) return;
+            it.picks[Number(b.getAttribute("data-part"))] = b.getAttribute("data-val") === "1";
+            renderQuestion();
+          });
+        });
+        const g = $("tf-grade");
+        if (g) g.addEventListener("click", () => { it.graded = true; renderQuestion(); });
+      }
+
+      /* ================= results ================= */
+      function finishRound() {
+        const l = lessonByNum(round.num);
+        const per = { NB: { c: 0, t: 0 }, TH: { c: 0, t: 0 }, VD: { c: 0, t: 0 } };
+        let unitsC = 0, unitsT = 0;
+        const wrong = [];
+        round.items.forEach((it) => {
+          if (it.kind === "mcq") {
+            per[it.level].t += 1; unitsT += 1;
+            if (it.state === "correct") { per[it.level].c += 1; unitsC += 1; }
+            else wrong.push(it);
+          } else {
+            let allOk = true;
+            it.parts.forEach((p, i) => {
+              per[p.level].t += 1; unitsT += 1;
+              if (it.picks[i] === p.answer) { per[p.level].c += 1; unitsC += 1; }
+              else allOk = false;
+            });
+            if (!allOk) wrong.push(it);
+          }
+        });
+        if (round.saveMode) recordBest(round.num, round.saveMode, unitsC, unitsT);
+        const pct = unitsT ? Math.round((unitsC / unitsT) * 100) : 0;
+        /* ---- payload for "Gửi kết quả cho giáo viên" (Google Form -> Sheet) ---- */
+        const MODE_DISPLAY = { NB: "Nền tảng (Nhận biết)", TH: "Vững vàng (Thông hiểu)", VD: "Nâng cao (Vận dụng)", ALL: "Toàn bài", TF: "Đúng/Sai" };
+        const sendMode = MODE_DISPLAY[round.mode] || round.label;
+        const sendLesson = "Bài " + l.number + ". " + l.title;
+        const tierDetail = ["NB", "TH", "VD"].filter((lv) => per[lv].t).map((lv) => lv + ": " + per[lv].c + "/" + per[lv].t).join("; ");
+        const wrongParts = [];
+        const partNames = ["a", "b", "c", "d"];
+        round.items.forEach((it) => {
+          if (it.kind === "mcq") {
+            if (it.state !== "correct") wrongParts.push("Câu " + (it.qIndex + 1));
+          } else {
+            it.parts.forEach((p, i) => { if (it.picks[i] !== p.answer) wrongParts.push("Câu " + (it.qIndex + 1) + " ý " + partNames[i]); });
+          }
+        });
+        const wrongDetail = wrongParts.length ? wrongParts.join(", ") : "Không có";
+        let h = '<div class="card"><h2>Kết quả — Bài ' + l.number + ": " + esc(l.title) + "</h2>" +
+          '<p class="soft" style="margin-bottom:2px">' + esc(round.label) + "</p>" +
+          '<p class="score-big">' + unitsC + "/" + unitsT + ' <span style="font-size:1.2rem">điểm (' + pct + "%)</span></p>";
+        ["NB", "TH", "VD"].forEach((lv) => {
+          if (!per[lv].t) return;
+          const p = Math.round((per[lv].c / per[lv].t) * 100);
+          h += '<div class="lvl-row"><span class="badge ' + LEVELS[lv].cls + '">' + LEVELS[lv].tier + '</span>' +
+            '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+            "<span><strong>" + per[lv].c + "/" + per[lv].t + "</strong> · " + p + "%</span></div>";
+        });
+        /* suggestion */
+        let weakest = null, weakestPct = 101;
+        ["NB", "TH", "VD"].forEach((lv) => {
+          if (per[lv].t) { const p = per[lv].c / per[lv].t; if (p < weakestPct) { weakestPct = p; weakest = lv; } }
+        });
+        let tip;
+        if (pct === 100) tip = "Xuất sắc — em đã đúng toàn bộ lượt này. Hãy thử tầng cao hơn, chuyển sang bài tiếp theo hoặc làm Thử thách mở của cụm bài này.";
+        else if (weakest === "NB") tip = "Tầng Nền tảng (Nhận biết) đang yếu nhất. Em nên mở lại mục Kiến thức cần ôn và Bảng tra cứu nhanh của Bài " + l.number + ", làm chắc Câu 1–8 rồi mới lên tầng trên.";
+        else if (weakest === "TH") tip = "Tầng Vững vàng (Thông hiểu) đang yếu nhất. Em hãy xem lại Ví dụ mẫu có lời giải của Bài " + l.number + " và luyện đọc mã, dự đoán kết quả ở Câu 9–15.";
+        else if (weakest === "VD") tip = "Tầng Nâng cao (Vận dụng) đang yếu nhất. Em hãy đọc Gợi ý bậc thang của Bài " + l.number + ", làm lại các câu sai bên dưới, sau đó thử Thử thách mở.";
+        else tip = "Hãy xem lại các câu sai bên dưới và làm lại riêng những câu đó.";
+        h += '<p style="margin-top:12px"><strong>Gợi ý ôn tiếp:</strong> ' + esc(tip) + "</p></div>";
+        if (wrong.length) {
+          h += '<div class="card"><h2>Câu cần xem lại (' + wrong.length + " câu)</h2>";
+          wrong.forEach((it) => {
+            const label = it.kind === "mcq" ? "Câu trắc nghiệm " + (it.qIndex + 1) : "Câu Đúng/Sai " + (it.qIndex + 1);
+            const snip = it.stem.length > 140 ? it.stem.slice(0, 140) + "…" : it.stem;
+            h += '<div class="wrong-item"><strong>' + label + ":</strong> " + fmt(snip) + "</div>";
+          });
+          h += '<button class="btn" id="btn-retry" style="width:100%;margin-top:12px">Làm lại riêng ' + wrong.length + " câu sai</button></div>";
+        } else {
+          h += '<div class="card"><h2>Không có câu sai trong lượt này</h2><p style="margin:0">Em có thể chuyển bài khác hoặc nâng lên tầng cao hơn.</p></div>';
+        }
+        /* ---- send-result card ---- */
+        let savedStudent = { name: "", lop: "" };
+        try { const sr = localStorage.getItem("on-tap-tin12-student-v1"); if (sr) { const sp = JSON.parse(sr); if (sp) savedStudent = { name: sp.name || "", lop: sp.lop || "" }; } } catch (e) {}
+        h += '<div class="card"><h2>Gửi kết quả cho giáo viên</h2>' +
+          '<p class="soft small" style="margin-bottom:12px">Điền họ tên và lớp rồi bấm gửi — kết quả lượt ôn này (' + esc(sendLesson) + " · " + esc(sendMode) + " · " + unitsC + "/" + unitsT + " · " + pct + '%) sẽ được ghi vào bảng kết quả của giáo viên.</p>' +
+          '<div class="field-row">' +
+          '<div class="field"><label for="send-name">Họ và tên</label><input id="send-name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" value="' + esc(savedStudent.name) + '"></div>' +
+          '<div class="field"><label for="send-class">Lớp</label><input id="send-class" type="text" autocomplete="off" placeholder="Ví dụ: 12T1" value="' + esc(savedStudent.lop) + '"></div>' +
+          "</div>" +
+          '<button class="btn" id="btn-send" style="width:100%">Gửi kết quả cho giáo viên</button>' +
+          '<p class="send-status" id="send-status" role="status" aria-live="polite"></p></div>';
+        h += '<div class="home-actions"><button class="btn ghost" id="btn-res-study">Xem lại tài liệu Bài ' + l.number + '</button>' +
+          '<button class="btn ghost" id="btn-res-home">Về trang chủ</button></div>';
+        $("result-body").innerHTML = h;
+        show("result");
+        /* ---- wire send button (one submission per finished round) ---- */
+        (function wireSend() {
+          const btn = $("btn-send");
+          if (!btn) return;
+          const status = $("send-status");
+          let submitted = false, sending = false;
+          btn.addEventListener("click", function () {
+            if (submitted || sending) return;
+            const name = $("send-name").value.trim();
+            const lop = $("send-class").value.trim();
+            if (!name || !lop) {
+              status.className = "send-status err";
+              status.textContent = "Em nhập họ tên và lớp trước khi gửi nhé.";
+              if (!name) $("send-name").focus(); else $("send-class").focus();
+              return;
+            }
+            try { localStorage.setItem("on-tap-tin12-student-v1", JSON.stringify({ name: name, lop: lop })); } catch (e) {}
+            const nowParts = {};
+            new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).forEach((p) => { nowParts[p.type] = p.value; });
+            const sentAt = nowParts.day + "/" + nowParts.month + "/" + nowParts.year + " " + nowParts.hour + ":" + nowParts.minute;
+            const body = new URLSearchParams();
+            body.append("entry.1045792547", name);
+            body.append("entry.57260789", lop);
+            body.append("entry.406057049", sendLesson);
+            body.append("entry.69257438", sendMode);
+            body.append("entry.1076117905", String(unitsC));
+            body.append("entry.489912579", String(unitsT));
+            body.append("entry.1449737839", String(pct));
+            body.append("entry.1140991414", tierDetail);
+            body.append("entry.928959401", wrongDetail);
+            body.append("entry.1130528401", sentAt);
+            sending = true;
+            btn.disabled = true;
+            btn.textContent = "Đang gửi…";
+            status.className = "send-status";
+            status.textContent = "";
+            fetch("https://docs.google.com/forms/d/e/1FAIpQLSeK466YfmXawbEzuF-MyVJUAE0RWhzRmWUHnsCnG-uxHFQZcw/formResponse", {
+              method: "POST", mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: body.toString()
+            }).then(function () {
+              submitted = true; sending = false;
+              btn.textContent = "Đã gửi kết quả ✓";
+              status.className = "send-status ok";
+              status.textContent = "Đã gửi kết quả lượt này cho giáo viên.";
+            }).catch(function () {
+              sending = false;
+              btn.disabled = false;
+              btn.textContent = "Gửi kết quả cho giáo viên";
+              status.className = "send-status err";
+              status.textContent = "Chưa gửi được, kiểm tra kết nối rồi thử lại.";
+            });
+          });
+        })();
+        const retry = $("btn-retry");
+        if (retry) retry.addEventListener("click", () => {
+          const l2 = lessonByNum(round.num);
+          const fresh = wrong.map((it) => {
+            if (it.kind === "mcq") {
+              const q = l2.mcq[it.qIndex];
+              const order = shuffle(q.options.map((_, oi) => oi));
+              return { kind: "mcq", qIndex: it.qIndex, level: q.level, stem: q.stem, explanation: q.explanation, options: order.map((oi) => ({ text: q.options[oi], orig: oi })), answerOrig: q.answer_index, picked: -1, state: "open" };
+            }
+            const q = l2.tf[it.qIndex];
+            return { kind: "tf", qIndex: it.qIndex, stem: q.stem, parts: q.items.map((x) => ({ level: x.level, text: x.text, answer: x.answer, explanation: x.explanation })), picks: [null, null, null, null], graded: false };
+          });
+          startRound(round.num, round.mode, fresh, "Làm lại câu sai (" + fresh.length + " câu)");
+        });
+        $("btn-res-study").addEventListener("click", () => openLesson(round.num));
+        $("btn-res-home").addEventListener("click", () => { renderHome(); show("home"); });
+      }
+
+      /* ================= challenges ================= */
+      function renderChallenges() {
+        const box = $("challenge-list");
+        box.innerHTML = "";
+        DATA.challenges.forEach((ch) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          let h = "<h2>" + esc(ch.title) + "</h2><p><strong>Bối cảnh:</strong> " + fmt(ch.context) + "</p>";
+          const lvNames = [["basic", "Mức Cơ bản"], ["intermediate", "Mức Khá"], ["advanced", "Mức Giỏi"]];
+          lvNames.forEach((pair) => {
+            if (ch.levels && ch.levels[pair[0]]) {
+              h += '<div class="lvl-block"><span class="badge ' + (pair[0] === "basic" ? "nb" : pair[0] === "intermediate" ? "th" : "vd") + '">' + pair[1] + "</span><p>" + fmt(ch.levels[pair[0]]) + "</p></div>";
+            }
+          });
+          if (ch.rubric && ch.rubric.length) {
+            h += "<h3>Tiêu chí đánh giá</h3><ul class=\"rubric\">" + ch.rubric.map((r) => "<li>" + fmt(r) + "</li>").join("") + "</ul>";
+          }
+          card.innerHTML = h;
+          box.appendChild(card);
+        });
+      }
+
+      /* ================= wiring ================= */
+      $("lesson-back").addEventListener("click", () => { renderHome(); show("home"); });
+      $("result-back").addEventListener("click", () => { renderHome(); show("home"); });
+      $("ch-back").addEventListener("click", () => { renderHome(); show("home"); });
+      $("btn-challenges").addEventListener("click", () => { renderChallenges(); show("challenges"); });
+      $("quiz-exit").addEventListener("click", () => { renderHome(); show("home"); });
+      $("btn-prev").addEventListener("click", () => { if (round && round.idx > 0) { round.idx--; renderQuestion(); } });
+      $("btn-next").addEventListener("click", () => { if (round && round.idx < round.items.length - 1) { round.idx++; renderQuestion(); } });
+      $("btn-finish").addEventListener("click", finishRound);
+      $("quiz-docs").addEventListener("click", () => {
+        if (!currentLesson) return;
+        $("modal-title").textContent = "Tài liệu ôn tập — Bài " + currentLesson.number;
+        $("modal-body").innerHTML = studyHTML(currentLesson);
+        wireReveal($("modal-body"));
+        $("modal-back").classList.add("open");
+      });
+      $("modal-close").addEventListener("click", () => $("modal-back").classList.remove("open"));
+      $("modal-back").addEventListener("click", (e) => { if (e.target === $("modal-back")) $("modal-back").classList.remove("open"); });
+      let clearArmed = false, clearTimer = null;
+      $("btn-clear").addEventListener("click", () => {
+        const b = $("btn-clear");
+        if (!clearArmed) {
+          clearArmed = true;
+          b.classList.add("armed");
+          b.textContent = "Chạm lần nữa để xóa toàn bộ tiến độ";
+          clearTimer = setTimeout(() => { clearArmed = false; b.classList.remove("armed"); b.textContent = "Xóa tiến độ đã lưu"; }, 4000);
+          return;
+        }
+        clearTimeout(clearTimer);
+        store = { best: {} };
+        saveStore();
+        clearArmed = false;
+        b.classList.remove("armed");
+        b.textContent = "Đã xóa tiến độ";
+        renderHome();
+        setTimeout(() => { b.textContent = "Xóa tiến độ đã lưu"; }, 2000);
+      });
+
+      renderHome();
+    </script>
+  </body>
+</html>
