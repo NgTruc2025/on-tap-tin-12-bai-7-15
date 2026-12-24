@@ -513,13 +513,30 @@
           push(m.index, m.index + m[0].length, "css");
         }
         spans.sort((a, b) => a.start - b.start);
-        let out = "", pos = 0;
-        spans.forEach((sp) => {
-          out += esc(text.slice(pos, sp.start));
-          out += codeHtml(text.slice(sp.start, sp.end), sp.kind);
+        /* Every code segment goes on its own line as a block, even a
+           single short tag/attribute mention: prose lead-in ends with a
+           colon, then the code block, then following prose on a new line. */
+        if (!merged.length)
+          return esc(text).replace(/\n/g, "<br>");
+        const parts = [];
+        let pos = 0;
+        merged.forEach((sp) => {
+          const prose = text.slice(pos, sp.start).trim();
+          if (prose && !/^[,.;:!?]+$/.test(prose)) {
+            let lead = prose.replace(/\s+/g, " ").replace(/^[,.;:]\s*/, "");
+            if (!/[.:?!]$/.test(lead)) lead = lead.replace(/[,;]$/, "") + ":";
+            parts.push(esc(lead).replace(/\n/g, "<br>"));
+          }
+          const t = text.slice(sp.start, sp.end).trim();
+          const pretty = sp.kind === "css"
+              ? (/[{}]/.test(t) || (/:/.test(t) && /;/.test(t)) ? prettyCss(t) : t)
+            : sp.kind === "sql" ? prettySql(t) : prettyHtml(t);
+          parts.push('<span class="code-block" role="code">' + esc(pretty) + "</span>");
           pos = sp.end;
         });
-        return out + esc(text.slice(pos));
+        const tail = text.slice(pos).trim();
+        if (tail && !/^[,.;:!?]+$/.test(tail)) parts.push(esc(tail.replace(/\s+/g, " ").replace(/^[,.;:]\s*/, "")).replace(/\n/g, "<br>"));
+        return parts.join("");
       }
       function shuffle(arr) {
         const a = arr.slice();
